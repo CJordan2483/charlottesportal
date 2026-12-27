@@ -10,7 +10,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=2">
+  <link rel="stylesheet" href="style.css?v=3">
+  <link rel="stylesheet" href="woodland.css">
+  <script src="woodland.js" defer></script>
 </head>
 <body>
 
@@ -25,14 +27,16 @@
     <div class="inner">
       <a class="brand" href="#top">
         <!-- replace with your logo path -->
-        <img src="images/mainlogo.png" alt="Charlotte’s Portal logo placeholder">
+        <img src="images/mainlogo.png" alt="">
         <div class="title">Charlotte’s Portal</div>
       </a>
-      <nav class="links">
-        <a href="#story">Story</a>
-        <a href="#gallery">Gallery</a>
-        <a href="#projects">Projects</a>
-        <a href="#support">Support</a>
+      <button class="btn ghost menu" aria-expanded="false" aria-controls="paths">Explore ▾</button>
+      <nav class="links" id="paths" aria-label="Forest paths">
+        <a href="#corner">✦ Play</a>
+        <a href="#story">☽ Story</a>
+        <a href="#gallery">✿ Gallery</a>
+        <a href="#projects">☆ Projects</a>
+
       </nav>
     </div>
   </header>
@@ -41,15 +45,50 @@
   <main id="top" class="hero">
     <div class="hero-card">
       <!-- temporary banner image; replace src -->
-      <img class="hero-logo" src="images/mainlogo.png" alt="Forest portal with a small fox illustration (placeholder)">
+      <div class="grove">
+        <img class="hero-logo" src="images/mainlogo.png" alt="Forest portal with a small fox illustration">
+        <a href="#corner" class="ring" aria-label="Enter the portal"></a>
+        <button class="pet" aria-label="Say hello to the fox"></button>
+        <output id="hello"></output>
+      </div>
       <h1>Where imagination finds its way home</h1>
       <p class="tag">A father & daughter storybook world of <strong>art</strong>, <strong>music</strong>, and <strong>hope</strong>. Charlotte and Dad draw, dream, and build. Together we make magic.</p>
       <div class="cta">
-        <a class="btn fox" href="#gallery">Explore the Art</a>
-        <a class="btn ghost" href="#support">Tip Jar / Support</a>
+        <button class="btn fox" data-play="mail">💌 Little Fox Mailbox</button>
+        <a class="btn teal" href="#corner">✦ Enter the Portal</a>
+        <a class="btn ghost" href="#gallery">Explore the Art</a>
       </div>
     </div>
   </main>
+  <section id="corner">
+    <div class="panel clearing">
+      <div class="scene">
+        <img src="images/wish.png" alt="A fox brings a birthday cupcake to a little dinosaur beside the woodland mailbox.">
+        <button class="post" data-play="mail" aria-label="Open the woodland mailbox"></button>
+      </div>
+      <div class="choices">
+        <small>✦ THE BIRTHDAY CLEARING ✦</small>
+        <h2>Charlotte’s Corner</h2>
+        <p>Happy birthday, Charlotte! A tiny dinosaur has a wish for you.</p>
+        <button class="btn fox" data-play="wish">🧁 Make a wish</button>
+        <div class="games">
+          <button data-play="match">🦕 Dino Pairs</button>
+          <button data-play="hunt">🦊 Find the Cubs</button>
+          <button data-play="music">🎵 Music Box</button>
+          <button data-play="tree">🎄 My Tree</button>
+        </div>
+        <label>Forest season <select id="season">
+          <option>Christmas</option><option>Spring</option><option>Summer</option><option>Autumn</option><option>Winter</option>
+        </select></label>
+      </div>
+    </div>
+  </section>
+  <div id="weather" aria-hidden="true"></div>
+  <dialog aria-labelledby="heading">
+    <button class="close" aria-label="Close">×</button>
+    <h2 id="heading"></h2>
+    <div id="inside"></div>
+  </dialog>
 
   <!-- STORY -->
   <section id="story">
@@ -60,7 +99,7 @@
         <p>Every piece you see here is part of our promise: keep creating, keep caring, keep going. 🦊</p>
       </div>
       <div>
-        <img src="images/cp1.png" alt="Watercolor foxes under a moonlit tree (placeholder)" style="width:100%; border-radius:14px; border:1px solid rgba(255,255,255,.08); box-shadow:var(--shadow)">
+        <img src="images/cp1.png" alt="Two woodland friends facing a glowing green portal" style="width:100%; border-radius:14px; border:1px solid rgba(255,255,255,.08); box-shadow:var(--shadow)">
       </div>
     </div>
   </section>
@@ -71,19 +110,19 @@
     <div class="grid">
       <!-- Duplicate & replace with real art -->
       <figure class="card">
-        <img src="images/cp2.png" alt="Charlotte artwork 1 placeholder">
+        <img src="images/cp2.png" alt="A fox and owl beside a blue portal">
         <figcaption class="cap">“Forest Gate”</figcaption>
       </figure>
       <figure class="card">
-        <img src="images/HerDrawing1.png" alt="Charlotte artwork 2 placeholder">
+        <img src="images/HerDrawing1.png" alt="A father and daughter high five beneath a heart">
         <figcaption class="cap">“Love You Daddy!” — Dad & Charlotte</figcaption>
       </figure>
       <figure class="card">
-        <img src="images/HerDrawing2.png" alt="Charlotte artwork 3 placeholder">
+        <img src="images/HerDrawing2.png" alt="A happy slice of pizza">
         <figcaption class="cap">“Pizza Pizza!” — Charlotte</figcaption>
       </figure>
       <figure class="card">
-        <img src="images/HernMe.png" alt="Charlotte artwork 4 placeholder">
+        <img src="images/HernMe.png" alt="Two figures standing on a charcoal heart">
         <figcaption class="cap">“Charcoal” — Charlotte</figcaption>
       </figure>
     </div>
@@ -96,17 +135,17 @@
       <div class="pcard">
         <h3>Find the Fox Cubs! (Board Game)</h3>
         <p>A magnetic hide-and-seek adventure with warm storybook energy and cooperative play.</p>
-        <a class="btn ghost" href="#" aria-label="Read more about the board game">Learn More</a>
+        <button class="btn ghost" data-play="hunt">Play the woodland mini-game</button>
       </div>
       <div class="pcard">
         <h3>Through Her Eyes — Storybook</h3>
         <p>An illustrated journey about courage, family, and finding the way back to each other.</p>
-        <a class="btn ghost" href="#" aria-label="Read more about the storybook">Peek Inside</a>
+        <button class="btn ghost" data-play="story">Try a mini story</button>
       </div>
       <div class="pcard">
         <h3>Father & Daughter Gallery</h3>
         <p>Selected drawings from Charlotte and Dad, paired with Dad’s notes and tiny poems.</p>
-        <a class="btn ghost" href="#" aria-label="Open the gallery">Open Gallery</a>
+        <a class="btn ghost" href="#gallery" aria-label="Open the gallery">Open Gallery</a>
       </div>
     </div>
   </section>
@@ -115,16 +154,15 @@
   <section id="support">
     <div class="panel">
       <h2>Support the Dream</h2>
-      <p class="tag">If this little world makes you smile, consider helping us grow it. Every tip goes toward art supplies, printing, and bringing our projects to life.</p>
+      <p class="tag">Pick someone you love and draw a dinosaur together. One of you starts the picture, then the other adds something silly. Where would your dinosaur wear a Christmas hat?</p>
       <div class="cta" style="margin-top:8px">
-        <!-- Replace links with your actual endpoints -->
-        <a class="btn fox" href="#" rel="noopener">Donate / Tip Jar</a>
-        <a class="btn ghost" href="https://music4mentalhealthfoundation.org" target="_blank" rel="noopener">Music 4 Mental Health Foundation</a>
+        <a class="btn ghost" href="#gallery">Get inspired by our drawings</a>
       </div>
     </div>
   </section>
 
   <footer>
+    <a href="#support">Support the Dream</a> · <a href="#top">Back to the forest</a><br>
     Made with 🧡 by Dad & Charlotte • © <span id="y"></span>
   </footer>
 

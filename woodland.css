@@ -1,0 +1,62 @@
+html{scroll-padding-top:90px}
+button,select{font:inherit;cursor:pointer;color:inherit}
+button:focus-visible,a:focus-visible,select:focus-visible{outline:3px solid #ffcf72;outline-offset:3px}
+.brand .title{color:#ffdf9b;font-size:clamp(1.1rem,3vw,1.65rem);text-shadow:0 2px 14px #ffc86744}
+.brand img{object-fit:cover;border:2px solid #ffcf7b;border-radius:50%}
+.links a,.games button,select,.close{border:1px solid #87d9b957;background:#164638;color:#ffebc1;font-weight:bold;border-radius:18px;padding:10px 15px}
+.links a:hover,.games button:hover,.teal{background:#95efd0;color:#103830}
+.menu{display:none}
+.hero{margin-top:22px}
+.hero-card{padding:22px;background:radial-gradient(ellipse at 50% 25%,#256451,#123a2cd9 70%),#103324}
+.grove{position:relative;width:min(100%,590px);margin:auto}
+.hero-logo{width:100%;box-shadow:0 0 40px #68ffd322}
+.ring,.pet,.post{position:absolute;border:0;background:transparent;border-radius:50%}
+.ring{left:32%;top:59%;width:16%;aspect-ratio:1;box-shadow:0 0 22px #66dfff,inset 0 0 20px #66dfff;animation:pulse 3s infinite alternate}
+.pet{left:53%;top:55%;width:26%;height:44%}
+#hello:not(:empty){position:absolute;bottom:40%;right:2%;background:#fff4d5;color:#263e31;border-radius:18px 18px 18px 0;padding:7px 12px;font-weight:bold}
+@keyframes pulse{to{opacity:.23;transform:scale(.85)}}
+#weather{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:2}
+#weather i{position:absolute;top:-6vh;animation:drift 14s linear infinite;color:white;opacity:.63;font-style:normal}
+@keyframes drift{to{transform:translate(6vw,112vh) rotate(220deg)}}
+.clearing{display:grid;grid-template-columns:1.25fr 1fr;align-items:center;gap:24px}
+.scene{position:relative}
+.scene img{width:100%;border-radius:16px;display:block}
+.post{left:1%;width:29%;top:22%;height:60%}
+.choices{text-align:center}
+small,footer a{color:#ffd58a;font-weight:bold;letter-spacing:1px}
+.games{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:14px auto}
+.games button{padding:12px 4px}
+.card{margin:0;min-width:0}
+.card button{border:0;padding:0;background:transparent;width:100%;cursor:zoom-in}
+dialog{width:min(92vw,600px);background:linear-gradient(#194e40,#082e25);color:#fff5df;border:1px solid #ffd993aa;border-radius:24px;padding:22px;text-align:center;max-height:92dvh}
+dialog::backdrop{background:#001810d9}
+dialog h2{padding:0 32px}
+.close{position:absolute;right:9px;top:9px;padding:0;width:44px;height:44px;font-size:26px}
+#inside img{display:block;max-height:58dvh;max-width:100%;margin:auto;border-radius:12px}
+.letter{white-space:pre-wrap;background:#fff0cc;color:#44331e;text-align:left;padding:20px;border-radius:14px;font:1.16rem/1.5 Georgia,serif}
+.board{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin:12px auto;max-width:390px}
+.board button,.keys button{background:#28644d;border:1px solid #9cc9a7;border-radius:14px;aspect-ratio:1;font-size:clamp(22px,7vw,38px);padding:0}
+.board button:disabled{background:#10352d}
+.keys{display:flex;gap:4px;margin:18px 0}
+.keys button{flex:1;height:115px;color:#14342b;font-size:1rem}
+.pine{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin:12px auto;max-width:310px}
+.pine button{border:0;border-radius:50%;background:#246342;font-size:26px;width:48px;height:48px;padding:0}
+.pine div{width:100%;display:flex;justify-content:center;gap:3px}
+.trunk{width:32px;height:28px;margin:-12px auto 20px;border-radius:0 0 6px 6px;background:linear-gradient(90deg,#834724,#ce8e51 35%,#a26234 65%,#773d23);box-shadow:inset 0 4px 6px #44230d55}
+@media(max-width:850px){
+ .clearing{grid-template-columns:1fr}
+ .nav .inner{justify-content:space-between;padding:8px 12px;gap:4px}
+ .menu{display:block;padding:10px}
+ .links{display:none;position:absolute;right:10px;top:100%;padding:12px;background:#082d21;border-radius:16px}
+ .menu[aria-expanded=true]+.links{display:grid;grid-template-columns:1fr 1fr}
+ .hero,section{padding:0 10px;margin:14px auto}
+ .hero-card,.clearing,dialog{padding:12px}
+ .brand{gap:6px}
+ .brand img{width:36px;height:36px}
+ .hero h1{line-height:1.15;margin-bottom:12px}
+ .cta{gap:8px}
+ .cta .btn{padding:12px}
+ .hero .fox{width:100%}
+ .grid{gap:8px}
+}
+@media(prefers-reduced-motion:reduce){*,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}#weather{display:none}}

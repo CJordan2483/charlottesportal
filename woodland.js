@@ -1,0 +1,202 @@
+const $ = selector => document.querySelector(selector)
+const modal = $('dialog')
+const inside = $('#inside')
+const menu = $('.menu')
+const storage = {
+  get(key) { try { return localStorage.getItem('forest:'+key) } catch {} },
+  set(key,value) { try { localStorage.setItem('forest:'+key,value) } catch {} }
+}
+
+menu.onclick = () => menu.setAttribute('aria-expanded', menu.getAttribute('aria-expanded') !== 'true')
+document.addEventListener('click', e => {
+  if (!menu.contains(e.target)) menu.setAttribute('aria-expanded',false)
+})
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') menu.setAttribute('aria-expanded',false)
+})
+let greetings = 0
+$('.pet').onclick = () => {
+  $('#hello').textContent = ['Hi, friend! 🐾','Psst… tap the blue swirl!','A dino ate my scarf! 🦕',''][greetings++ % 4]
+}
+const season = $('#season')
+season.selectedIndex = Number(storage.get('season')) || 0
+season.onchange = () => {
+  storage.set('season',season.selectedIndex)
+  const shapes = ['❄✦•','🌸✿','✦✨','🍁🍂','❄•'][season.selectedIndex]
+  $('#weather').replaceChildren()
+  for(let i=0;i<22;i++){
+    const flake = document.createElement('i')
+    flake.textContent = [...shapes][i % [...shapes].length]
+    flake.style.cssText = 'left:'+Math.random()*96+'%;animation-delay:-'+Math.random()*14+'s;font-size:'+(9+i%8)+'px'
+    $('#weather').append(flake)
+  }
+}
+season.onchange()
+
+$('.close').onclick = () => modal.close()
+function show(title,html){
+  $('#heading').textContent = title
+  inside.innerHTML = html
+  if(!modal.open) modal.showModal()
+  modal.scrollTop = 0
+}
+function action(label,run,parent=inside){
+  const button = document.createElement('button')
+  button.className = 'btn fox'
+  button.textContent = label
+  button.onclick = run
+  parent.append(button)
+  return button
+}
+
+// A double-clicked local preview cannot fetch adjacent files in most browsers.
+const postcard = location.protocol === 'file:' ?
+  Promise.resolve('Happy birthday, Charlotte! Follow the tiny dinosaur tracks to the birthday clearing. I saved you a cupcake!\n\nLittle Fox 🐾') :
+  fetch('postcard.txt',{cache:'no-cache'})
+  .then(r => r.ok ? r.text() : '').catch(()=>'')
+const mailbox = $('.hero .fox')
+postcard.then(note=>{
+  if(note && storage.get('seen') !== note && !location.protocol.startsWith('file')){
+    mailbox.textContent = '🚩 Little Fox Mailbox · New'
+  }
+})
+async function mail(){
+  show('Little Fox Mailbox','<p>Opening the envelope…</p>')
+  const note = await postcard
+  if(!modal.open || $('#heading').textContent !== 'Little Fox Mailbox') return
+  inside.innerHTML = '<div class="letter"></div><p>Public forest postcard</p>'
+  $('.letter').textContent = note || 'Little Fox is out on delivery. Try again later!'
+  if(note) storage.set('seen',note)
+  mailbox.textContent = '💌 Little Fox Mailbox'
+  action('Visit the birthday clearing',()=>{modal.close(); location.hash='corner'})
+}
+
+function wish(){
+  show('Make a birthday wish','<img src="images/wish.png" alt="A tiny candle glows in the snowy forest"><p>Think of a wish. Keep it secret!</p>')
+  action('Blow out the candle',()=>{
+    show('Happy birthday, Charlotte!','<p style="font-size:3rem">✨ 🦊 🧁 🦖 ✨</p><p>The little dinosaur sneezed so hard that every snowflake turned into a star. Just for a moment, the whole forest sparkled for you.</p>')
+    action('Decorate the tree',tree)
+  })
+}
+
+function game(hunt){
+  const deck = hunt ? ['🦊','🦊','🦊','🍄','🌻','🐿️','🍓','🌰','🐌','🦋','🐸','🐇'] :
+    [...Array(2)].flatMap(()=>['🦕','🦖','🦎','🌋','🐾','🦴'])
+  for(let i=deck.length-1;i>0;i--){
+    const j = Math.floor(Math.random()*(i+1))
+    ;[deck[i],deck[j]] = [deck[j],deck[i]]
+  }
+  show(hunt?'Find the Fox Cubs!':'Dino Pairs','<p role="status"></p><div class="board"></div>')
+  const status = inside.querySelector('p')
+  status.textContent = hunt?'Look behind the trees for three cubs.':'Tap two eggs to find a matching pair.'
+  let first, busy=false, found=0
+  deck.forEach((symbol,i)=>{
+    const tile = document.createElement('button')
+    $('.board').append(tile)
+    function hide(b){
+      b.textContent = hunt?'🌲':'🥚'
+      b.ariaLabel = (hunt?'Tree ':'Egg ')+b.dataset.n
+      b.disabled = false
+    }
+    tile.dataset.n = i+1
+    hide(tile)
+    tile.onclick = ()=>{
+      if(busy) return
+      tile.textContent = symbol
+      tile.removeAttribute('aria-label')
+      tile.disabled = true
+      if(hunt){
+        if(symbol!=='🦊') return
+      }else if(!first){
+        first=tile
+        return
+      }else if(first.textContent!==symbol){
+        busy=true
+        setTimeout(()=>{hide(first);hide(tile);first=null;busy=false},900)
+        return
+      }
+      first=null
+      found++
+      const done = found===(hunt?3:6)
+      status.textContent = done ? (hunt?'All three cubs are home! 🦊':'The whole herd is together! 🦕') :
+        found+(hunt?' of 3 cubs':' of 6 pairs')
+      if(done) action('Play again',()=>game(hunt))
+    }
+  })
+}
+
+function tree(){
+  show('My Christmas Tree','<p>Tap a branch to change its decoration.</p><div class="pine"></div><div class="trunk" aria-hidden="true"></div>')
+  const decorations = ['🌲','🔴','🔔','🦕','🎁','❄️','🦊','🟣','⭐']
+  const values = Array.from({length:15},(_,i)=>Number(storage.get('tree')?.[i] ?? (i?0:8)))
+  let i=0
+  for(let n=1;n<=5;n++){
+    const row = document.createElement('div')
+    $('.pine').append(row)
+    for(let j=0;j<n;j++){
+      const k=i++
+      const b=action(decorations[values[k]],()=>{
+        values[k]=(values[k]+1)%decorations.length
+        b.textContent=decorations[values[k]]
+        storage.set('tree',values.join(''))
+      },row)
+      b.className=''
+    }
+  }
+  action('Start fresh',()=>{storage.set('tree','800000000000000');tree()})
+}
+
+let context
+function music(){
+  show('Woodland Music Box','<p>Tap the coloured bells to play your own tune.</p><div class="keys"></div>')
+  ;['C','D','E','G','A','C↑'].forEach((name,i)=>{
+    const key=action(name,()=>{
+      context ??= new AudioContext()
+      context.resume()
+      const bell=context.createOscillator(), volume=context.createGain()
+      bell.frequency.value=[523,587,659,784,880,1047][i]
+      const now=context.currentTime
+      volume.gain.setValueAtTime(0,now)
+      volume.gain.linearRampToValueAtTime(.13,now+.012)
+      volume.gain.exponentialRampToValueAtTime(.0001,now+1.4)
+      bell.connect(volume).connect(context.destination)
+      bell.start();bell.stop(now+1.5)
+    },$('.keys'))
+    key.className=''
+    key.style.background='hsl('+i*55+' 85% 78%)'
+  })
+}
+
+function story(){
+  show('The Smallest Footprint','<p>Little Fox found one tiny footprint in the snow. Then another. Then a third, halfway up a tree! Where should he look?</p><div class="games"></div>')
+  for(const [choice,ending] of [
+    ['Look up','A little dinosaur was stamping stars into the snowy branches with a giant potato. Fox carved a moon. Together they made a whole sky.'],
+    ['Peek below','Under the roots, a dinosaur was painting a secret door. Fox added a handle. It turned. On the other side was summer.']
+  ]) action(choice,()=>{show('The Smallest Footprint','<p>'+ending+'</p>');action('Take another path',story)},$('.games'))
+}
+
+const activities = {mail,wish,tree,music,story,match:()=>game(false),hunt:()=>game(true)}
+document.querySelectorAll('[data-play]').forEach(b=>b.onclick=activities[b.dataset.play])
+const cards = [...document.querySelectorAll('.card')]
+function art(i){
+  const card = cards[(i+cards.length)%cards.length]
+  const image = card.querySelector('img').cloneNode()
+  image.alt = card.querySelector('img').alt
+  show(card.querySelector('figcaption').textContent,'<div class="games"></div>')
+  inside.prepend(image)
+  action('← Previous',()=>art(i-1),$('.games'))
+  action('Next →',()=>art(i+1),$('.games'))
+  let start
+  image.ontouchstart=e=>start=e.touches[0].clientX
+  image.ontouchend=e=>{
+    const dx=e.changedTouches[0].clientX-start
+    if(Math.abs(dx)>50) art(i-Math.sign(dx))
+  }
+}
+cards.forEach((card,i)=>{
+  const image=card.querySelector('img')
+  const b=action('',()=>art(i),card)
+  b.className=''
+  image.before(b)
+  b.append(image)
+})
