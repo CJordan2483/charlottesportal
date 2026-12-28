@@ -35,7 +35,7 @@ function skyAdventures({area,go,award,find,button}){
     const [name,count,target,base,peak]=modes[mode]
     const run=runs[mode],bestKey='flightBest'+mode
     let {score}=run
-    let soundOn=storage.get('skySound')!=='off',bus,wind
+    let soundOn=storage.get('skySound')!=='off',bus,melody
     const audioButton=button('',()=>{
       soundOn=!soundOn
       storage.set('skySound',soundOn?'on':'off')
@@ -43,7 +43,7 @@ function skyAdventures({area,go,award,find,button}){
       if(!soundOn){silence();return}
       enableAudio()
       sparkle(false)
-      if(playing)breeze()
+      if(playing)playMelody()
     },find('.skyAudio'))
     function labelSound(){
       audioButton.textContent=soundOn?'🔊 Sound on':'🔇 Sound off'
@@ -62,23 +62,17 @@ function skyAdventures({area,go,award,find,button}){
         }
       }catch{soundOn=false;labelSound()}
     }
-    function breeze(){
-      if(!bus||wind)return
-      const rate=context.sampleRate
-      const noise=context.createBuffer(1,rate*2,rate)
-      const samples=noise.getChannelData(0)
-      for(let i=0;i<samples.length;i++)samples[i]=Math.random()*2-1
-      const source=context.createBufferSource(),filter=context.createBiquadFilter(),level=context.createGain()
-      source.buffer=noise;source.loop=true
-      filter.type='bandpass';filter.frequency.value=470;filter.Q.value=.65
-      level.gain.setValueAtTime(0,context.currentTime)
-      level.gain.linearRampToValueAtTime(.09,context.currentTime+.55)
-      source.connect(filter).connect(level).connect(bus)
-      source.start()
-      wind={source,filter}
+    function playMelody(){
+      if(!soundOn||!playing)return
+      if(!melody){
+        melody=new Audio('cloud-melody.wav')
+        melody.loop=true
+        melody.volume=.68
+      }
+      melody.play().catch(()=>{}) // Keep flight playable if media playback is restricted.
     }
     function silence(){
-      if(wind){wind.source.stop();wind=null}
+      melody?.pause()
       if(bus){
         const old=bus
         old.gain.setTargetAtTime(0,context.currentTime,.009)
@@ -153,7 +147,6 @@ function skyAdventures({area,go,award,find,button}){
       y+=Math.sign(goal-y)*Math.min(Math.abs(goal-y),dt*(80+mode*35))
       run.time+=dt
       const distance=speed()*dt
-      if(wind)wind.filter.frequency.setTargetAtTime(390+speed()*4+Math.abs(y-goal)*7,context.currentTime,.1)
       for(const s of stars){
         s.x+=distance
         if(Math.abs(s.x-69)<9&&Math.abs(y-s.sy)<14){
@@ -177,7 +170,7 @@ function skyAdventures({area,go,award,find,button}){
         try{history.pushState({skyFlight:true},'')}catch{}
       }
       speeds.hidden=true;tell();playing=true
-      enableAudio();breeze()
+      enableAudio();playMelody()
       bar.replaceChildren()
       button('↑ Up',()=>goal=Math.max(12,goal-16),bar)
       button('↓ Down',()=>goal=Math.min(88,goal+16),bar)

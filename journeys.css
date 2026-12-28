@@ -1,0 +1,43 @@
+#adventures .destinations :is(.art11,.art12,.art13),#activity .journeyScene{
+  background:url(images/expeditions.png) left top/202% 202% no-repeat
+}
+#adventures .destinations .art10{background:#fff2d6 url(artwork/puppy.jpg) center/contain no-repeat}
+#activity .journeyScene{position:relative;aspect-ratio:1.5;width:min(100%,76vh);margin:auto;border-radius:17px;box-shadow:0 0 0 3px #ffe6ad,0 9px 18px #09231c80}
+#activity .cavern{background-position:right top}
+#adventures .destinations .art12,#activity .village{background-position:left bottom}
+#adventures .destinations .art13,#activity .seasonBook{background-position:right bottom}
+#activity .paperShelf{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-bottom:20px}
+#activity .paperShelf button{background:#fff2d3;padding:9px}
+#activity .paperShelf img{width:100%;height:clamp(120px,20vw,240px);object-fit:contain}
+.paperHero{width:100%;height:min(37vh,320px);object-fit:contain}
+#activity .trailPin{position:absolute;translate:-50% -50%;padding:0;border-radius:50%;height:46px;width:46px;font-size:1.25rem;border:2px solid #fff4c1;box-shadow:0 0 0 4px #ffc35588,0 6px 10px #24354788}
+#activity .trailPin:disabled{background:#a4ebce}
+#activity .cavern .trailPin{background:#fef3e8aa}
+.paperStar{position:absolute;left:20%;top:72%;translate:-50% -50%;font-size:clamp(34px,6vw,58px);filter:drop-shadow(0 0 7px #ffd453)}
+#activity button.paperFriend{background:#ffedc0;padding:5px 10px}
+.paperFriend span{display:block;width:66px;height:67px;background:url(images/monsters.svg) 0 0/400% auto no-repeat;margin:auto}
+.paperFriend:disabled span{background-position-y:bottom!important}
+#activity .paperFriend:disabled{background:#a3eddb}
+#activity .seasonBook~.trailChoices button{font-size:1.25rem}
+@media(prefers-reduced-motion:no-preference){
+ .paperStar{transition:top .55s ease,left .55s ease}
+ .paperHero{animation:uncover .4s ease-out}
+ @keyframes uncover{from{opacity:.4;transform:translateY(8px) rotate(-2deg)}}
+}
+@media(min-width:761px){
+ #adventures .destinations button:nth-child(n+11){grid-column:span 1}
+}
+@media(max-width:620px){
+ #activity .paperShelf{grid-template-columns:1fr}
+ #activity .paperShelf button{display:flex;align-items:center}
+ #activity .paperShelf img{width:44%;height:95px}
+ #activity .paperShelf strong{flex:1}
+ #activity .lagoon .trailPin:nth-child(1){left:21%!important;top:85%!important}
+ #activity .lagoon .trailPin:nth-child(2){left:49%!important;top:79%!important}
+ #activity .lagoon .trailPin:nth-child(3){left:30%!important;top:52%!important}
+ #activity .lagoon .trailPin:nth-child(4){left:55%!important;top:46%!important}
+ #activity .cavern .trailPin:nth-child(1){left:44%!important}
+ #activity .cavern .trailPin:nth-child(2){left:66%!important;top:39%!important}
+ #activity .cavern .trailPin:nth-child(3){top:74%!important}
+ #activity .paperFriend{width:43%}
+}

@@ -1,8 +1,8 @@
 (() => {
   const root=document.getElementById('adventures')
   const find=q=>root.querySelector(q)
-  const pages=['island','library','paint','stickers','door','flight','creator','treasure','wishes','forest-music']
-  const names=['Dino Discovery Island','Storybook Library','Creative Studio','Woodland Sticker Book','Secret Birthday Door','Above the Clouds','Animal Creator','Dad’s Treasure Hunt','Wishing Tree','Musical Forest']
+  const pages=['island','library','paint','stickers','door','flight','creator','treasure','wishes','forest-music','paper','lagoon','snowpost','seasons']
+  const names=['Dino Discovery Island','Storybook Library','Creative Studio','Woodland Sticker Book','Secret Birthday Door','Above the Clouds','Animal Creator','Dad’s Treasure Hunt','Wishing Tree','Musical Forest','The World Charlotte Draws','Dino Island · Beyond the Falls','Monster Friends · Star Delivery','Four Seasons Sticker Hunt']
   const prizes=[
     ['🦕','Sprout','Hatch the spotted egg on Dino Island.'],
     ['🦴','Fossil finder','Dig up both fossil pieces on the island.'],
@@ -17,7 +17,17 @@
     ['🐾','Paw print','Keep a friend in Animal Creator.'],
     ['🐉','Treasure dragon','Open Dad’s treasure chest.'],
     ['🌙','Wish keeper','Hang a wish on the Wishing Tree.'],
-    ['🎶','Forest musician','Record a tune in the Musical Forest.']
+    ['🎶','Forest musician','Record a tune in the Musical Forest.'],
+    ['🐶','Pip','Finish One Ear Up.'],
+    ['🐦','Bluebird','Finish Bluebird.'],
+    ['🍕','Pizza Flip','Finish Pizza Pizza!'],
+    ['🪨','Stepping stones','Cross the lagoon.'],
+    ['💎','Crystal cave','Echo all three crystal patterns.'],
+    ['🎄','Star delivery','Help the Monster Friends decorate the tree.'],
+    ['🌷','Spring','Solve the spring riddle.'],
+    ['🪸','Summer','Solve the summer riddle.'],
+    ['🌰','Autumn','Solve the autumn riddle.'],
+    ['❄️','Winter','Solve the winter riddle.']
   ]
   const loadList=key=>{
     try{const data=JSON.parse(storage.get(key));if(Array.isArray(data))return data}catch{}
@@ -49,6 +59,7 @@
     return b
   }
   const forest=forestExtras({area,find,award,button:pathButton,loadList})
+  const trip=journeys({area,find,go,button:pathButton,award,earned})
   const extras=skyAdventures({area,go,award,find,button:pathButton})
   find('.destinations .art5').innerHTML=extras.creature
   find('.destinations .art6').innerHTML=extras.portrait()
@@ -62,7 +73,7 @@
     tally()
     if(i>=0){
       find('#place').textContent=names[i]
-      ;[island,library,paint,album,door,extras.flight,extras.creator,extras.hunt,forest.wishing,forest.band][i]()
+      ;[island,library,paint,album,door,extras.flight,extras.creator,extras.hunt,forest.wishing,forest.band,trip.drawings,trip.lagoon,trip.christmas,trip.seasons][i]()
       find('#place').focus({preventScroll:true})
     }
     if(scroll)root.scrollIntoView({block:'start'})
@@ -76,6 +87,7 @@
     area.innerHTML=`<p>Tap the island to explore. Can you bring a baby dinosaur home?</p>
       <div class="vignette art0 island" aria-label="Dino island exploration map"></div>
       <div class="islandTrail"></div><p class="tip" role="status">Something is wiggling in the grass…</p><div class="tools"></div>`
+    pathButton('Beyond the Falls →',()=>go('lagoon'))
     const map=find('.island'), tools=find('.tools')
     function refresh(message){
       find('.tip').textContent=message
@@ -133,6 +145,7 @@
   ]
   function library(){
     area.innerHTML='<p>Choose a cover. A different choice can lead to a different ending.</p><div class="shelf"></div>'
+    pathButton('More stories from Charlotte’s drawings',()=>go('paper'))
     const shelf=find('.shelf')
     ;[...books,['The Mystery of the Missing Star',5],['The Smallest Footprint',1]].forEach(([name,art],i)=>{
       const b=pathButton('',[()=>readBook(0),()=>readBook(1),()=>$('#read-star').click(),story][i],shelf)
