@@ -22,7 +22,8 @@
 .bookDesk{border:5px double #d6a054;background:#fff4d7;color:#50321f;border-radius:16px;padding:14px;box-shadow:0 10px 22px #062e2c}
 .pageTitle{font:700 1.65rem Georgia;overflow-wrap:anywhere}
 .bookDesk :is(textarea,input){color:#3a2936;background:#fffaf1;border:1px solid #c39463;border-radius:12px;font:1.12rem/1.45 Georgia;padding:10px;width:100%;box-sizing:border-box}
-.bookDesk input{text-align:center;font:bold 1.4rem Georgia}
+#activity .bookDesk .pageTitle input{max-width:100%;min-width:0;text-align:center;font:bold clamp(1rem,4.5vw,1.4rem)/1.3 Georgia;padding:10px 5px}
+#activity .bookDesk .pageTitle input:focus{outline:3px solid #24745c;outline-offset:2px}
 .bookDesk select,#activity .speeds select{min-width:0;max-width:100%;min-height:44px;color:#ffedc7}
 .bookArt svg{touch-action:none;width:100%;display:block;border-radius:14px;cursor:crosshair}
 .bookWords{margin-top:12px;font:1.2rem/1.5 Georgia;white-space:pre-wrap;overflow-wrap:anywhere}
