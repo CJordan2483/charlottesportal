@@ -17,6 +17,37 @@ document.addEventListener('keydown', e => {
 const grove = $('.grove')
 const hello = $('#hello')
 const mushroom = $('.caps')
+const friendshipKey = $('.friend-key')
+friendshipKey.hidden = storage.get('friendship') !== 'found'
+friendshipKey.onclick = () => {
+  show('The Friendship Key','<p>“Can we eat it?” asked Dino.</p><p>“It’s a KEY.”</p><p>“That’s what you said about the cookie cutter.”</p><p>Little Fox tucked the key into his scarf. Somewhere in the forest, a tiny door began to glow.</p>')
+}
+const quiet = matchMedia('(prefers-reduced-motion: reduce)')
+function scatter(symbol, x, y, count=6){
+  if(quiet.matches) return
+  for(let i=0;i<count;i++){
+    const mote=document.createElement('span')
+    mote.textContent=symbol
+    mote.setAttribute('aria-hidden','true')
+    mote.style.cssText='position:absolute;pointer-events:none;left:'+x+'%;top:'+y+'%;color:#ffe487;font-size:clamp(16px,3vw,30px)'
+    grove.append(mote)
+    const dx=(Math.random()-.5)*grove.clientWidth*.52
+    const dy=grove.clientHeight*(.18+Math.random()*.32)
+    mote.animate([{opacity:0},{opacity:1,offset:.23},{transform:'translate('+dx+'px,-'+dy+'px) rotate(30deg)',opacity:0}],
+      {duration:1400,delay:i*85}).onfinish=()=>mote.remove()
+  }
+}
+$('.butterfly').onclick=()=>{
+  hello.textContent='A trail of golden dust leads to the old tree on the right…'
+  scatter('✦',62,38)
+  if(!quiet.matches) grove.querySelectorAll('i').forEach((light,i)=>{
+    light.animate([{translate:'0 0'},{translate:(i%2?55:-55)+'px -30px'},{translate:'0 0'}],1500)
+  })
+}
+$('.hollow').onclick=()=>{
+  hello.textContent='Owl: Whooo found me? Try tapping both friends, one after the other!'
+  scatter('🦉',89,60,1)
+}
 let lastFriend, heartTimer
 function greet(selector, lines) {
   let turn = 0
@@ -27,10 +58,20 @@ function greet(selector, lines) {
       ? 'Two best friends, one secret handshake. Nose boop!'
       : lines[turn++ % lines.length]
     if (together) {
+      if(friendshipKey.hidden){
+        friendshipKey.hidden=false
+        storage.set('friendship','found')
+        hello.textContent='Nose boop! You found the golden Friendship Key!'
+      }
+      scatter('✦',62,44)
       lastFriend = null
       clearTimeout(heartTimer)
       grove.classList.add('boop')
       heartTimer = setTimeout(()=>grove.classList.remove('boop'), 2300)
+    } else if(selector==='.pet'){
+      scatter('🐾',44,82,3)
+    } else {
+      scatter('🍂',71,62)
     }
   }
 }
@@ -44,6 +85,7 @@ mushroom.onclick = () => {
   const lit = mushroom.getAttribute('aria-pressed') !== 'true'
   mushroom.setAttribute('aria-pressed',lit)
   hello.textContent = lit ? 'Dino: Now we can read under the stars!' : 'Fox: Goodnight, little mushrooms.'
+  if(lit) scatter('✧',10,82)
 }
 for(let i=0;i<14;i++){
   const light = document.createElement('i')
@@ -120,7 +162,7 @@ function game(hunt, cubs=false){
     const j = Math.floor(Math.random()*(i+1))
     ;[deck[i],deck[j]] = [deck[j],deck[i]]
   }
-  show(cubs?'Find the Fox Cubs!':hunt?'Fox Cub Hunt':'Dino Pairs','<p role="status"></p><div class="board"></div>')
+  show(cubs?'Find the Fox Cubs! · Match Pairs':hunt?'Woodland Hide & Seek':'Dino Pairs','<p role="status"></p><div class="board"></div>')
   if(cubs) $('.board').classList.add('cubs')
   const status = inside.querySelector('p')
   status.textContent = cubs?'Tap two pawprints. Match the cubs with the same badge!':hunt?'Look behind the trees for three cubs.':'Tap two eggs to find a matching pair.'
