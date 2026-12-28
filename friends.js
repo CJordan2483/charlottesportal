@@ -20,11 +20,11 @@ let opened=false
 function unfold(){
  opened=!opened
  const paper=get('paper'),pic=paper.querySelector('img')
-
- pic.alt=opened?'Four enormous grins':'Four little monster friends'
+ pic.src=opened?'artwork/unfolded.jpg':'artwork/folded.jpg'
+ pic.alt=opened?'Two huge toothy grins appear between the folds':'Charlotte’s folded drawing'
  paper.setAttribute('aria-expanded',opened)
  paper.querySelector('strong').textContent=opened?'Fold it back ↑':'Tap to unfold ↓'
- if(!matchMedia('(prefers-reduced-motion: reduce)').matches)pic.animate([{transform:'rotateX(75deg)'},{transform:'none'}],400)
+ paperFold(pic,opened)
  get('cast').hidden=!opened
  if(opened)requestAnimationFrame(()=>get('cast').scrollIntoView({block:'nearest'}))
 }

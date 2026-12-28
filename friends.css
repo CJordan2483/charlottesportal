@@ -12,6 +12,3 @@ button{font:700 16px system-ui;background:linear-gradient(#ffe7a5,#ffb44e);borde
 #party{height:38%;max-width:95%}#party[hidden]{display:none}
 #message:has(#party:not([hidden])){padding-top:2%}
 @media(max-width:560px){#message h2{font-size:20px;margin:3px}}
-
-#paper img,#paper[aria-expanded=true] img{width:min(74vw,510px);aspect-ratio:464/118;object-fit:cover;object-position:top;max-height:none}
-#paper[aria-expanded=true] img{object-position:bottom}

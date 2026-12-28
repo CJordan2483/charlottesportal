@@ -9,7 +9,7 @@
   <!-- Fonts -->
   <link rel="stylesheet" href="style.css?v=phase1">
   <link rel="stylesheet" href="woodland.css?v=phase1">
-<link rel="stylesheet" href="sketch.css"><script src="viewer.js" defer></script></head>
+<link rel="stylesheet" href="sketch.css?v=sketchbook2"><script src="viewer.js?v=sketchbook2" defer></script><script src="sketch.js?v=sketchbook2" defer></script></head>
 <body>
 
 <header class="nav"><div class="inner">
@@ -24,15 +24,47 @@
 <img src="images/art-room.png" alt="Little Fox shows a painting to his dinosaur friend, who has blue paint on his forehead">
 <small>✦ CHARLOTTE &amp; DAD ✦</small>
 <h1>Our Art Gallery</h1>
-<nav aria-label="Gallery collections"><a href="#illustrated">Illustrations</a><a href="friends.html">Play Monster Friends</a></nav>
+<nav aria-label="Gallery collections">
+<a href="#originals">Originals</a><a href="#compare">Magic Slider</a><a href="#monsters">Monster Friends</a><a href="#illustrated">Illustrations</a>
+</nav>
 </div>
 <section id="gallery">
-<article id="monsters">
-<h2>BFF Monster Friends</h2>
-<p>Charlotte drew four friends on a folded page. Tap to see their big surprise!</p>
-<button id="reveal" aria-expanded="false"><img src="images/monsters.svg" alt="Four smiling monster friends"><strong>Tap to unfold ↓</strong></button>
-<a class="btn fox" href="friends.html#cast">Choose a friend and play →</a>
+    <div id="sketchbook">
+
+<h2 id="compare">Through Her Eyes</h2>
+<p>Choose a drawing, then slide the star to see how it changed.</p>
+<div class="spread">
+<div class="tabs"><button aria-pressed="true" data-pair="pizza">Pizza Pizza!</button><button aria-pressed="false" data-pair="high-five">I Love You Daddy</button><button aria-pressed="false" data-pair="dragon">Above the Clouds</button></div>
+<div class="duet">
+<figure><figcaption>Charlotte’s original</figcaption><button id="paper"><img alt="" id="before"></button></figure>
+<figure><figcaption id="version">Storybook interpretation</figcaption><button id="painting"><img alt="" id="after"></button></figure>
+</div>
+<div class="reveal" hidden><img alt="Original drawing"><img alt="Illustrated interpretation"><span></span><input type="range" min="0" max="100" value="50" aria-label="Reveal illustration"></div>
+<div id="tools" hidden><button id="watch">✦ Watch it change</button><button id="axis">Top to bottom</button><button id="center">Center</button></div>
+<button id="switch" class="btn fox">✦ Try the magic slider</button>
+</div>
+<details id="message" hidden><summary>See Charlotte’s handwriting</summary><img src="artwork/inscription.jpg" alt="Close-up of Charlotte’s handwritten dedication on the torn paper"><p>The reconstruction estimates the missing strokes. The date is incomplete.</p></details>
+<article id="monsters" class="spread">
+<small>✦ PAPER SURPRISE ✦</small><h3>BFF Monster Friends</h3><div class="chips"><a href="friends.html">★ Play the adventure</a><a href="friends.html#cast">Meet all four</a></div>
+<button id="unfold" aria-expanded="false" aria-controls="monsterPhoto"><span>Tap to open ↓</span>
+<img id="monsterPhoto" src="artwork/folded.jpg" alt="Charlotte’s folded BFF Monster Friends drawing"></button>
 </article>
+<h3 id="originals">Charlotte’s Sketchbook</h3>
+<div class="chips" id="filters" role="group" aria-label="Filter drawings"><button aria-pressed="true">All 14</button><button aria-pressed="false" data-set="puppy bluebird safari dragon branch monsters warriors">Creatures</button><button aria-pressed="false" data-set="pizza snacks">Tasty treats</button><button aria-pressed="false" data-set="high-five rainbow heart balloon pool">Happy days</button></div><button type="button" class="surprise" id="surprise">✦ Surprise me!</button><div class="folio"><figure class="print" id="pic-pizza" data-art="images/HerDrawing2.png"><button><img loading="lazy" src="artwork/pizza.jpg" alt="A smiling slice balances on one foot beneath three lines of pizza lettering."></button><figcaption>Pizza Pizza!</figcaption></figure>
+<figure class="print" id="pic-high-five" data-art="images/HerDrawing1.png"><button><img loading="lazy" src="artwork/high-five.jpg" alt="Two figures reach up for a high five under a handwritten message and hearts."></button><figcaption>I Love You Daddy</figcaption></figure>
+<figure class="print" id="pic-puppy" ><button><img loading="lazy" src="artwork/puppy.jpg" alt="A brown puppy with a patch around one eye and spotted ears."></button><figcaption>One Ear Up</figcaption></figure>
+<figure class="print" id="pic-bluebird" ><button><img loading="lazy" src="artwork/bluebird.jpg" alt="A bright blue bird perches beside a pink flower."></button><figcaption>Bluebird</figcaption></figure>
+<figure class="print" id="pic-snacks" ><button><img loading="lazy" src="artwork/snacks.jpg" alt="A smiling burger, fries and friends in a pencil kitchen."></button><figcaption>The Snack Club</figcaption></figure>
+<figure class="print" id="pic-rainbow" ><button><img loading="lazy" src="artwork/rainbow.jpg" alt="A little pink figure peeks through diagonal rainbow stripes."></button><figcaption>Rainbow Wishes</figcaption></figure>
+<figure class="print" id="pic-safari" ><button><img loading="lazy" src="artwork/safari.jpg" alt="A pair of painted animals with a round mane and spotted markings."></button><figcaption>Safari Friends</figcaption></figure>
+<figure class="print" id="pic-heart" ><button><img loading="lazy" src="artwork/heart.jpg" alt="A pink and red heart surrounded by a loop of blue paint."></button><figcaption>Two Halves</figcaption></figure>
+<figure class="print" id="pic-dragon" data-art="artwork/restored.png"><button><img loading="lazy" src="artwork/full-paper.jpg" alt="Damaged drawing with purple clouds, a red creature and a note to Dad."></button><figcaption>Above the Clouds</figcaption></figure>
+<figure class="print" id="pic-branch" ><button><img loading="lazy" src="artwork/branch.jpg" alt="A red creature with pointed ears and a curling tail on a branch."></button><figcaption>The Red Visitor</figcaption></figure>
+<figure class="print" id="pic-balloon" ><button><img loading="lazy" src="artwork/balloon.jpg" alt="Two friends and a heart-shaped balloon in a pencil landscape."></button><figcaption>A Floating Heart</figcaption></figure>
+<figure class="print" id="pic-monsters" ><button><img loading="lazy" src="artwork/folded.jpg" alt="Folded Monster Friends drawing. Tap to unfold."></button><figcaption>Monster Friends</figcaption></figure>
+<figure class="print" id="pic-warriors" ><button><img loading="lazy" src="artwork/warriors.jpg" alt="Three pencil portraits of little animal warriors."></button><figcaption>Three Warriors</figcaption></figure>
+<figure class="print" id="pic-pool" ><button><img loading="lazy" src="artwork/pool.jpg" alt="A pool and playground filled with tiny stick figures."></button><figcaption>At the Pool</figcaption></figure></div>
+</div>
 <h2 id="illustrated">Illustrated gallery</h2>
     <p>Illustrated interpretations inspired by Charlotte and Dad’s artwork.</p>
     <div class="grid">
@@ -66,4 +98,4 @@
     <div id="inside"></div>
   </dialog>
 <footer><a href="index.html#gallery">← Back to the forest</a> · <a href="#top">Gallery entrance ↑</a></footer>
-</body></html>
+<script src="fold.js?v=sketchbook2"></script></body></html>

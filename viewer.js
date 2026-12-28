@@ -19,7 +19,8 @@ function action(label,run,parent=inside){
 
 const cards = [...document.querySelectorAll('.card')]
 function art(i){
-  const card = cards[(i+cards.length)%cards.length]
+  i = (i+cards.length)%cards.length
+  const card = cards[i]
   const image = card.querySelector('img').cloneNode()
   image.alt = card.querySelector('img').alt
   show(card.querySelector('figcaption').textContent,'<div class="games"></div>')
@@ -42,13 +43,9 @@ cards.forEach((card,i)=>{
 })
 
 
-const reveal=document.querySelector('#reveal')
-reveal.onclick=()=>{
-  const open=reveal.getAttribute('aria-expanded')!=='true'
-  reveal.setAttribute('aria-expanded',open)
-  reveal.querySelector('strong').textContent=open?'Fold back up ↑':'Tap to unfold ↓'
-  const pic=reveal.querySelector('img')
-  pic.alt=open?'Four toothy grins':'Four smiling monster friends'
-  if(!matchMedia('(prefers-reduced-motion: reduce)').matches)
-    pic.animate([{transform:'perspective(500px) rotateX(75deg)'},{transform:'none'}],350)
-}
+modal.addEventListener('keydown',e=>{
+  if(e.key==='ArrowLeft'||e.key==='ArrowRight'){
+    e.preventDefault()
+    inside.querySelectorAll('.games button')[e.key==='ArrowLeft'?0:1]?.click()
+  }
+})
