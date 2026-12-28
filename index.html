@@ -11,8 +11,9 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css?v=3">
-  <link rel="stylesheet" href="woodland.css?v=key1">
-  <script src="woodland.js?v=key1" defer></script>
+  <link rel="stylesheet" href="woodland.css?v=star1">
+  <script src="woodland.js?v=star1" defer></script>
+  <script src="star.js?v=1" defer></script>
 </head>
 <body>
 
@@ -59,6 +60,7 @@
       <div class="cta">
         <button class="btn fox" data-play="mail">💌 Little Fox Mailbox</button>
         <a class="btn teal" href="#corner">✦ Enter the Portal</a>
+        <a class="btn ghost" href="#storybook">⭐ Christmas Story</a>
         <a class="btn ghost" href="#gallery">Explore the Art</a>
       </div>
     </div>
@@ -87,6 +89,18 @@
       </div>
     </div>
   </section>
+  <section id="storybook">
+    <div class="panel clearing book-cover">
+      <div class="picture" role="img" aria-label="Fox and Dino watch their Christmas star fly away"></div>
+      <div class="choices">
+        <small>✦ CHOOSE YOUR OWN PATH ✦</small>
+        <h2>The Mystery of the Missing Star</h2>
+        <p>A runaway star, a snowy forest and a mountain made of cookies. Where will you take the two friends?</p>
+        <button id="read-star" class="btn fox">Open the storybook</button>
+        <p id="bookmark"></p>
+      </div>
+    </div>
+  </section>
   <div id="weather" aria-hidden="true"></div>
   <dialog aria-labelledby="heading">
     <button class="close" aria-label="Close">×</button>
@@ -111,6 +125,7 @@
   <!-- GALLERY -->
   <section id="gallery">
     <h2>Featured Gallery</h2>
+    <p>Illustrated interpretations inspired by Charlotte and Dad’s artwork.</p>
     <div class="grid">
       <figure class="card">
         <img src="images/mainlogo.png" alt="Welcome to Charlotte’s Portal with Little Fox by the forest gate">

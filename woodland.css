@@ -114,3 +114,21 @@ dialog h2{padding:0 32px}
  .grid{gap:8px}
 }
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}#weather{display:none}}
+.book-cover{background:linear-gradient(125deg,#163539,#13253e);border:1px solid #e6bb70}
+.picture{aspect-ratio:1.5;background:url(images/star.png) 0 0 / 201% 302% no-repeat;border-radius:14px;box-shadow:0 0 0 2px #d5ab61}
+#bookmark{font-size:.9rem;color:#ffe7ad;margin-bottom:0}
+dialog:has(.page){width:min(94vw,700px);box-sizing:border-box;background:linear-gradient(120deg,#fff4d8,#f8e5be);color:#422d21;border:4px double #b88845;padding:18px}
+dialog:has(.page) h2{line-height:1.16;font-size:clamp(1.25rem,4vw,1.8rem);padding:0 38px}
+dialog:has(.page) .close{top:5px;right:5px}
+.page .picture{width:min(100%,42dvh);margin:0 auto}
+.prose{white-space:pre-line;text-align:left;margin:15px auto;font:clamp(17px,2.4vw,20px)/1.38 Georgia,serif}
+.paths,.page-nav{display:flex;gap:9px;flex-wrap:wrap;justify-content:center}
+.page .paths button{flex:1 1 220px;background:linear-gradient(#246254,#0d4037);color:#fff4d1;box-shadow:0 3px #072d27;padding:11px}
+.page-nav{margin-top:16px}
+.page-nav .btn{background:transparent;box-shadow:none;color:#54301e;text-decoration:underline;padding:10px}
+.page button:focus-visible{outline-color:#9f5122}
+.page .paths button:hover{background:#286955}
+@media(prefers-reduced-motion:no-preference){
+ .page{animation:pageTurn .32s ease-out;transform-origin:left}
+ @keyframes pageTurn{from{transform:perspective(950px) rotateY(-12deg);opacity:.55}}
+}
