@@ -11,8 +11,8 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css?v=3">
-  <link rel="stylesheet" href="woodland.css?v=cp02">
-  <script src="woodland.js" defer></script>
+  <link rel="stylesheet" href="woodland.css?v=cubs3">
+  <script src="woodland.js?v=cubs3" defer></script>
 </head>
 <body>
 
@@ -43,13 +43,14 @@
   <!-- HERO -->
   <main id="top" class="hero">
     <div class="hero-card">
-      <!-- temporary banner image; replace src -->
       <div class="grove">
-        <img class="hero-logo" src="images/mainlogo.png" alt="Forest portal with a small fox illustration">
+        <img class="hero-logo" src="images/friends.png" alt="Little Fox and a baby triceratops meet by the glowing forest portal" fetchpriority="high">
         <a href="#corner" class="ring" aria-label="Enter the portal"></a>
         <button class="pet" aria-label="Say hello to the fox"></button>
-        <output id="hello"></output>
+        <button class="dino" aria-label="Say hello to the dinosaur"></button>
+        <button class="caps" aria-label="Light up the mushrooms" aria-pressed="false"></button>
       </div>
+      <output id="hello" aria-live="polite">Tap either friend to say hello!</output>
       <h1>Where imagination finds its way home</h1>
       <p class="tag">A father & daughter storybook world of <strong>art</strong>, <strong>music</strong>, and <strong>hope</strong>. Charlotte and Dad draw, dream, and build. Together we make magic.</p>
       <div class="cta">
@@ -71,6 +72,7 @@
         <p>Happy birthday, Charlotte! A tiny dinosaur has a wish for you.</p>
         <button class="btn fox" data-play="wish">🧁 Make a wish</button>
         <div class="games">
+          <button class="cub-game" data-play="cubs">🦊 Find the Fox Cubs! · Matching Game</button>
           <button data-play="match">🦕 Dino Pairs</button>
           <button data-play="hunt">🦊 Find the Cubs</button>
           <button data-play="music">🎵 Music Box</button>
@@ -107,6 +109,10 @@
   <section id="gallery">
     <h2>Featured Gallery</h2>
     <div class="grid">
+      <figure class="card">
+        <img src="images/mainlogo.png" alt="Welcome to Charlotte’s Portal with Little Fox by the forest gate">
+        <figcaption class="cap">“Our First Welcome”</figcaption>
+      </figure>
       <!-- Duplicate & replace with real art -->
       <figure class="card">
         <img src="images/cp2.png" alt="A fox and owl beside a blue portal">
@@ -134,7 +140,7 @@
       <div class="pcard">
         <h3>Find the Fox Cubs! (Board Game)</h3>
         <p>A magnetic hide-and-seek adventure with warm storybook energy and cooperative play.</p>
-        <button class="btn ghost" data-play="hunt">Play the woodland mini-game</button>
+        <button class="btn ghost" data-play="cubs">Play the matching game</button>
       </div>
       <div class="pcard">
         <h3>Through Her Eyes — Storybook</h3>

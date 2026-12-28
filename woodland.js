@@ -14,9 +14,42 @@ document.addEventListener('click', e => {
 document.addEventListener('keydown', e => {
   if (e.key === 'Escape') menu.setAttribute('aria-expanded',false)
 })
-let greetings = 0
-$('.pet').onclick = () => {
-  $('#hello').textContent = ['Hi, friend! 🐾','Psst… tap the blue swirl!','A dino ate my scarf! 🦕',''][greetings++ % 4]
+const grove = $('.grove')
+const hello = $('#hello')
+const mushroom = $('.caps')
+let lastFriend, heartTimer
+function greet(selector, lines) {
+  let turn = 0
+  $(selector).onclick = () => {
+    const together = lastFriend && lastFriend !== selector
+    lastFriend = selector
+    hello.textContent = together
+      ? 'Two best friends, one secret handshake. Nose boop!'
+      : lines[turn++ % lines.length]
+    if (together) {
+      lastFriend = null
+      clearTimeout(heartTimer)
+      grove.classList.add('boop')
+      heartTimer = setTimeout(()=>grove.classList.remove('boop'), 2300)
+    }
+  }
+}
+greet('.pet', ['Fox: Meet my best friend! Try tapping those horns.',
+  'Fox: I brought a picnic. Guess who ate the basket?',
+  'Fox: That blue swirl leads to our games!'])
+greet('.dino', ['Dino: My best friend has the fluffiest tail. Say hi!',
+  'Dino: I thought the basket was a giant waffle.',
+  'Dino: Those mushrooms make excellent night lights.'])
+mushroom.onclick = () => {
+  const lit = mushroom.getAttribute('aria-pressed') !== 'true'
+  mushroom.setAttribute('aria-pressed',lit)
+  hello.textContent = lit ? 'Dino: Now we can read under the stars!' : 'Fox: Goodnight, little mushrooms.'
+}
+for(let i=0;i<14;i++){
+  const light = document.createElement('i')
+  light.setAttribute('aria-hidden','true')
+  light.style.cssText = 'left:'+(3+i*7)+'%;top:'+(12+(i*31)%74)+'%;animation-delay:-'+i*1.3+'s'
+  grove.append(light)
 }
 const season = $('#season')
 season.selectedIndex = Number(storage.get('season')) || 0
@@ -79,29 +112,31 @@ function wish(){
   })
 }
 
-function game(hunt){
+function game(hunt, cubs=false){
+  const faces = cubs ? ['⭐','🍓','🌻','🍄','💎','❤️'] : ['🦕','🦖','🦎','🌋','🐾','🦴']
   const deck = hunt ? ['🦊','🦊','🦊','🍄','🌻','🐿️','🍓','🌰','🐌','🦋','🐸','🐇'] :
-    [...Array(2)].flatMap(()=>['🦕','🦖','🦎','🌋','🐾','🦴'])
+    [...faces,...faces]
   for(let i=deck.length-1;i>0;i--){
     const j = Math.floor(Math.random()*(i+1))
     ;[deck[i],deck[j]] = [deck[j],deck[i]]
   }
-  show(hunt?'Find the Fox Cubs!':'Dino Pairs','<p role="status"></p><div class="board"></div>')
+  show(cubs?'Find the Fox Cubs!':hunt?'Fox Cub Hunt':'Dino Pairs','<p role="status"></p><div class="board"></div>')
+  if(cubs) $('.board').classList.add('cubs')
   const status = inside.querySelector('p')
-  status.textContent = hunt?'Look behind the trees for three cubs.':'Tap two eggs to find a matching pair.'
+  status.textContent = cubs?'Tap two pawprints. Match the cubs with the same badge!':hunt?'Look behind the trees for three cubs.':'Tap two eggs to find a matching pair.'
   let first, busy=false, found=0
   deck.forEach((symbol,i)=>{
     const tile = document.createElement('button')
     $('.board').append(tile)
     function hide(b){
-      b.textContent = hunt?'🌲':'🥚'
-      b.ariaLabel = (hunt?'Tree ':'Egg ')+b.dataset.n
+      b.textContent = cubs?'🐾':hunt?'🌲':'🥚'
+      b.ariaLabel = (cubs?'Pawprint ':hunt?'Tree ':'Egg ')+b.dataset.n
       b.disabled = false
     }
     tile.dataset.n = i+1
     hide(tile)
     tile.onclick = ()=>{
-      if(busy) return
+      if(busy || tile.disabled) return
       tile.textContent = symbol
       tile.removeAttribute('aria-label')
       tile.disabled = true
@@ -120,7 +155,8 @@ function game(hunt){
       const done = found===(hunt?3:6)
       status.textContent = done ? (hunt?'All three cubs are home! 🦊':'The whole herd is together! 🦕') :
         found+(hunt?' of 3 cubs':' of 6 pairs')
-      if(done) action('Play again',()=>game(hunt))
+      if(done && cubs) status.textContent='Six happy pairs! Every cub found a friend. 🦊'
+      if(done) action('Play again',()=>game(hunt,cubs))
     }
   })
 }
@@ -175,7 +211,7 @@ function story(){
   ]) action(choice,()=>{show('The Smallest Footprint','<p>'+ending+'</p>');action('Take another path',story)},$('.games'))
 }
 
-const activities = {mail,wish,tree,music,story,match:()=>game(false),hunt:()=>game(true)}
+const activities = {mail,wish,tree,music,story,cubs:()=>game(false,true),match:()=>game(false),hunt:()=>game(true)}
 document.querySelectorAll('[data-play]').forEach(b=>b.onclick=activities[b.dataset.play])
 const cards = [...document.querySelectorAll('.card')]
 function art(i){

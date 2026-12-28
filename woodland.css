@@ -30,17 +30,29 @@ button:focus-visible,a:focus-visible,select:focus-visible{outline:3px solid #ffc
 .links :hover svg{transform:rotate(-12deg) scale(1.12)}
 .nav .links :is(a,button):active,.nav .menu:active{transform:translateY(2px);box-shadow:inset 0 2px 4px #45300044,0 1px 0 var(--tone)}
 .nav .menu{display:none}
+@media(min-width:1000px){#gallery .grid{grid-template-columns:repeat(5,1fr)}}
 .games button,select,.close{border:1px solid #87d9b957;background:#164638;color:#ffebc1;font-weight:bold;border-radius:18px;padding:10px 15px}
 .games button:hover,.teal{background:#95efd0;color:#103830}
 .hero{margin-top:22px}
 .hero-card{padding:22px;background:radial-gradient(ellipse at 50% 25%,#256451,#123a2cd9 70%),#103324}
-.grove{position:relative;width:min(100%,590px);margin:auto}
-.hero-logo{width:100%;box-shadow:0 0 40px #68ffd322}
-.ring,.pet,.post{position:absolute;border:0;background:transparent;border-radius:50%}
-.ring{left:32%;top:59%;width:16%;aspect-ratio:1;box-shadow:0 0 22px #66dfff,inset 0 0 20px #66dfff;animation:pulse 3s infinite alternate}
-.pet{left:53%;top:55%;width:26%;height:44%}
-#hello:not(:empty){position:absolute;bottom:40%;right:2%;background:#fff4d5;color:#263e31;border-radius:18px 18px 18px 0;padding:7px 12px;font-weight:bold}
-@keyframes pulse{to{opacity:.23;transform:scale(.85)}}
+.grove{position:relative;border-radius:16px;overflow:hidden;border:1px solid #eac67999;box-shadow:0 8px 22px #021f19aa}
+.hero-logo{width:100%;aspect-ratio:2.5;margin:0}
+.grove :is(button,a),.post{position:absolute;border:0;background:transparent;border-radius:50%;padding:0}
+.grove :is(button,a):focus-visible{outline-offset:-3px}
+.grove .ring{left:12%;top:25%;width:17%;aspect-ratio:1;box-shadow:0 0 20px #66dfff,inset 0 0 22px #66dfff;animation:pulse 3s infinite alternate}
+.ring::after{content:'';position:absolute;inset:7%;background:radial-gradient(circle at 50% 5%,white,transparent 5%),radial-gradient(circle at 50% 94%,#93ffff,transparent 4%);animation:orbit 8s linear infinite}
+@keyframes orbit{to{transform:rotate(360deg)}}
+.pet{left:37%;top:22%;width:25%;height:67%}
+.dino{left:63%;top:22%;width:24%;height:67%}
+.grove .caps{left:0;bottom:2%;width:18%;height:32%;min-height:44px}
+.caps[aria-pressed=true],.grove button:hover,.grove .ring:hover{background:radial-gradient(#fff1aa66,transparent 70%);mix-blend-mode:screen}
+.grove .caps[aria-pressed=true]{background:radial-gradient(#ffe88ebd,#ffab5277 38%,transparent 72%)}
+.grove i{position:absolute;width:4px;height:4px;background:#fff8be;box-shadow:0 0 7px 3px #ffc228;border-radius:50%;pointer-events:none;animation:float 6s infinite alternate ease-in-out}
+@keyframes float{0%,100%{opacity:.15;transform:translate(-5px,8px)}50%{opacity:1;transform:translate(10px,-15px)}}
+.grove.boop::after{content:'♥';position:absolute;left:62.5%;top:30%;pointer-events:none;transform:translateX(-50%);color:#ff7773;font-size:clamp(24px,5vw,56px);text-shadow:0 0 6px white;animation:lift 2.3s forwards}
+@keyframes lift{to{opacity:0;top:0}}
+#hello{display:block;position:relative;color:#ffdf98;font-weight:bold;margin:14px auto 4px;line-height:1.35}
+@keyframes pulse{to{opacity:.36;transform:scale(.89)}}
 #weather{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:2}
 #weather i{position:absolute;top:-6vh;animation:drift 14s linear infinite;color:white;opacity:.63;font-style:normal}
 @keyframes drift{to{transform:translate(6vw,112vh) rotate(220deg)}}
@@ -63,6 +75,9 @@ dialog h2{padding:0 32px}
 .board{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin:12px auto;max-width:390px}
 .board button,.keys button{background:#28644d;border:1px solid #9cc9a7;border-radius:14px;aspect-ratio:1;font-size:clamp(22px,7vw,38px);padding:0}
 .board button:disabled{background:#10352d}
+.games .cub-game{grid-column:1/-1;background:linear-gradient(#ffe7a6,#f9ae53);color:#43270c}
+.cubs button{background:linear-gradient(145deg,#c1f3db,#69c4a2);border:2px solid #ffe19d;min-width:0}
+.cubs button:disabled{background:#164b3c url(images/mainlogo.png) 71% 84% / 380% auto;display:grid;align-items:end;justify-items:end;font-size:clamp(18px,5vw,28px);line-height:1.2;text-shadow:0 1px 4px #10251c;opacity:1}
 .keys{display:flex;gap:4px;margin:18px 0}
 .keys button{flex:1;height:115px;color:#14342b;font-size:1rem}
 .pine{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin:12px auto;max-width:310px}
@@ -82,6 +97,7 @@ dialog h2{padding:0 32px}
  .nav .links button{grid-column:1/-1}
  .nav .links{gap:12px}
  .brand .title{font-size:clamp(1rem,5.4vw,1.55rem)}
+ #hello{font-size:.92rem;min-height:2.7em}
  .nav .crest{width:32px}
  .nav .inner{padding:10px 12px}
  .hero,section{padding:0 10px;margin:14px auto}
