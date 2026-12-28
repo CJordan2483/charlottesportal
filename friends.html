@@ -1,0 +1,15 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BFF Monster Friends • Charlotte’s Portal</title><link rel="stylesheet" href="friends.css">
+<header><a href="index.html">← Charlotte’s Portal</a><a href="gallery.html#monsters">Art gallery</a></header>
+<main><small>★ CHARLOTTE’S SKETCHBOOK ★</small><h1>BFF Monster Friends</h1>
+<section id="intro">
+<button id="paper" aria-expanded="false"><img src="images/monsters.svg" alt="Four little monster friends"><strong>Tap to unfold ↓</strong></button>
+<div id="cast" hidden><h2>Who goes first?</h2><p>Pick a friend to play. Switch anytime!</p><div id="cards"></div></div>
+</section>
+<section hidden id="level">
+<div class="bar"><b id="score"></b><button id="pause">Pause</button><button id="reset">Restart</button><button id="back">Friends</button></div>
+<div id="stage"><svg viewBox="0 0 800 400" aria-label="A pencil path across Charlotte’s notebook" role="img" id="world"></svg><div id="message" hidden><svg hidden id="party" viewBox="-3 -8 408 112" aria-hidden="true"></svg><h2></h2><button id="again"></button></div></div>
+<div class="bar" id="pad"><button data-key="left" aria-label="Left">◀</button><button data-key="right" aria-label="Right">▶</button><button id="swap">Switch</button><button data-key="jump">Jump</button><button data-key="power"></button></div>
+<p id="hint" aria-live="polite"></p><p>← → or A D to move · Space to jump · 1–4 to switch · X for power</p>
+</section><footer>Original monsters by Charlotte ♡ An adventure by Charlotte & Dad</footer></main>
+<script src="friends.js"></script></html>

@@ -1,0 +1,22 @@
+.nav .inner{justify-content:space-between}
+.gallery-intro{max-width:1100px;margin:24px auto 0;padding:0 16px;text-align:center}
+.gallery-intro img{width:100%;aspect-ratio:2.5;display:block;border:1px solid #efbd68;border-radius:20px;box-shadow:0 8px 28px #01181199;margin:0 auto 22px}
+.gallery-intro small{letter-spacing:.18em}
+.gallery-intro h1{font:700 clamp(2.2rem,5vw,4rem) Georgia,serif;margin:6px 0 18px;color:#ffebbe}
+.gallery-intro nav{display:flex;justify-content:center;gap:10px;flex-wrap:wrap}
+.gallery-intro nav a{text-decoration:none;color:#17342c;font:700 1rem system-ui,sans-serif;background:linear-gradient(#ffecb7,#ffc76c);padding:12px 18px;border-radius:16px;box-shadow:0 3px #aa6c36}
+.gallery-intro nav a:nth-child(2){background:linear-gradient(#f4e9ff,#cfb1ff);box-shadow:0 3px #735989}
+.gallery-intro nav a:nth-child(3){background:linear-gradient(#c7fbdf,#87deac);box-shadow:0 3px #417756}
+.gallery-intro nav a:nth-child(4){background:linear-gradient(#fddecb,#ffa588);box-shadow:0 3px #a45244}
+.gallery-intro nav a:hover{transform:translateY(-2px)}
+#sketchbook h2{font-size:clamp(1.8rem,3.6vw,2.7rem)}
+#gallery .print:target,#gallery .card:target,#monsters:target{outline:3px solid #ffca63;outline-offset:4px}
+#gallery .grid{margin-bottom:36px}
+#gallery{text-align:center}
+#monsters{margin:30px auto;padding:20px;border-radius:20px;background:#ffffff0a;border:1px solid #ffdc8e66}
+#reveal{background:#fff6da;color:#422c26;border:0;border-radius:12px;padding:14px;width:min(100%,500px);display:block;margin:20px auto;cursor:pointer;font:16px system-ui}
+#reveal img{display:block;width:100%;aspect-ratio:464/118;object-fit:cover;object-position:top;margin-bottom:10px}
+#reveal[aria-expanded=true] img{object-position:bottom}
+.card button{width:100%;border:0;padding:0;background:transparent;cursor:zoom-in}
+#inside img{max-width:100%;max-height:65vh;object-fit:contain}
+html{scroll-padding-top:100px}

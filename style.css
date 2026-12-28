@@ -14,7 +14,7 @@
 }
 
 /* Page background + base typography */
-html,body{height:100%}
+html{min-height:100%;background:#0a2818}
 body{
   margin:0; color:var(--text);
   background:
@@ -23,7 +23,7 @@ body{
     linear-gradient(180deg, #0d2a1b, #123820 50%, #0a2818 100%);
   font-family: "Quicksand", system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
   line-height:1.6;
-  min-height:100vh;
+  min-height:100vh; background-repeat:no-repeat;
   overflow-x:hidden;
 }
 /* subtle mist */

@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Our Art Gallery · Charlotte’s Portal</title>
+  <meta name="description" content="A father & daughter storybook world of art, music, and hope." />
+
+  <!-- Fonts -->
+  <link rel="stylesheet" href="style.css?v=phase1">
+  <link rel="stylesheet" href="woodland.css?v=phase1">
+<link rel="stylesheet" href="sketch.css"><script src="viewer.js" defer></script></head>
+<body>
+
+<header class="nav"><div class="inner">
+<a class="brand" href="index.html#top">
+        <span class="crest" aria-hidden="true"></span>
+        <div class="title">Charlotte’s Portal</div>
+      </a>
+<a class="btn fox" href="index.html#gallery">← Home</a>
+</div></header>
+<main id="top">
+<div class="gallery-intro">
+<img src="images/art-room.png" alt="Little Fox shows a painting to his dinosaur friend, who has blue paint on his forehead">
+<small>✦ CHARLOTTE &amp; DAD ✦</small>
+<h1>Our Art Gallery</h1>
+<nav aria-label="Gallery collections"><a href="#illustrated">Illustrations</a><a href="friends.html">Play Monster Friends</a></nav>
+</div>
+<section id="gallery">
+<article id="monsters">
+<h2>BFF Monster Friends</h2>
+<p>Charlotte drew four friends on a folded page. Tap to see their big surprise!</p>
+<button id="reveal" aria-expanded="false"><img src="images/monsters.svg" alt="Four smiling monster friends"><strong>Tap to unfold ↓</strong></button>
+<a class="btn fox" href="friends.html#cast">Choose a friend and play →</a>
+</article>
+<h2 id="illustrated">Illustrated gallery</h2>
+    <p>Illustrated interpretations inspired by Charlotte and Dad’s artwork.</p>
+    <div class="grid">
+      <figure class="card" id="illustration-0">
+        <img src="images/mainlogo.png" alt="Welcome to Charlotte’s Portal with Little Fox by the forest gate">
+        <figcaption class="cap">“Our First Welcome”</figcaption>
+      </figure>
+      <!-- Duplicate & replace with real art -->
+      <figure class="card" id="illustration-1">
+        <img src="images/cp2.png" alt="A fox and owl beside a blue portal">
+        <figcaption class="cap">“Forest Gate”</figcaption>
+      </figure>
+      <figure class="card" id="illustration-2">
+        <img src="images/HerDrawing1.png" alt="A father and daughter high five beneath a heart">
+        <figcaption class="cap">“Love You Daddy!” — Dad & Charlotte</figcaption>
+      </figure>
+      <figure class="card" id="illustration-3">
+        <img src="images/HerDrawing2.png" alt="A happy slice of pizza">
+        <figcaption class="cap">“Pizza Pizza!” — Charlotte</figcaption>
+      </figure>
+      <figure class="card" id="illustration-4">
+        <img src="images/HernMe.png" alt="Two figures standing on a charcoal heart">
+        <figcaption class="cap">“Charcoal” — Charlotte</figcaption>
+      </figure>
+    </div>
+  </section>
+</main>
+<dialog aria-labelledby="heading">
+    <button class="close" aria-label="Close">×</button>
+    <h2 id="heading"></h2>
+    <div id="inside"></div>
+  </dialog>
+<footer><a href="index.html#gallery">← Back to the forest</a> · <a href="#top">Gallery entrance ↑</a></footer>
+</body></html>

@@ -250,31 +250,8 @@ function story(){
   for(const [choice,ending] of [
     ['Look up','A little dinosaur was stamping stars into the snowy branches with a giant potato. Fox carved a moon. Together they made a whole sky.'],
     ['Peek below','Under the roots, a dinosaur was painting a secret door. Fox added a handle. It turned. On the other side was summer.']
-  ]) action(choice,()=>{show('The Smallest Footprint','<p>'+ending+'</p>');action('Take another path',story)},$('.games'))
+  ]) action(choice,()=>{show('The Smallest Footprint','<p>'+ending+'</p>');action('Take another path',story)},inside.querySelector('.games'))
 }
 
 const activities = {mail,wish,tree,music,story,cubs:()=>game(false,true),match:()=>game(false),hunt:()=>game(true)}
 document.querySelectorAll('[data-play]').forEach(b=>b.onclick=activities[b.dataset.play])
-const cards = [...document.querySelectorAll('.card')]
-function art(i){
-  const card = cards[(i+cards.length)%cards.length]
-  const image = card.querySelector('img').cloneNode()
-  image.alt = card.querySelector('img').alt
-  show(card.querySelector('figcaption').textContent,'<div class="games"></div>')
-  inside.prepend(image)
-  action('← Previous',()=>art(i-1),$('.games'))
-  action('Next →',()=>art(i+1),$('.games'))
-  let start
-  image.ontouchstart=e=>start=e.touches[0].clientX
-  image.ontouchend=e=>{
-    const dx=e.changedTouches[0].clientX-start
-    if(Math.abs(dx)>50) art(i-Math.sign(dx))
-  }
-}
-cards.forEach((card,i)=>{
-  const image=card.querySelector('img')
-  const b=action('',()=>art(i),card)
-  b.className=''
-  image.before(b)
-  b.append(image)
-})
