@@ -8,7 +8,7 @@
 
   <!-- Fonts -->
   <link rel="stylesheet" href="style.css?v=phase1">
-  <link rel="stylesheet" href="woodland.css?v=phase1">
+  <link rel="stylesheet" href="woodland.css?v=birthday2">
   <script src="woodland.js?v=phase1" defer></script>
   <script src="star.js?v=1" defer></script>
   <link rel="stylesheet" href="peek.css?v=sketchbook2">
@@ -66,21 +66,26 @@
   </main>
   <section id="corner">
     <div class="panel clearing">
-      <div class="scene">
-        <img src="images/wish.png" alt="A fox brings a birthday cupcake to a little dinosaur beside the woodland mailbox.">
-        <button class="post" data-play="mail" aria-label="Open the woodland mailbox"></button>
-      </div>
-      <div class="choices">
+      <div class="birthday-title">
         <small>✦ THE BIRTHDAY CLEARING ✦</small>
         <h2>Charlotte’s Corner</h2>
         <p>Happy birthday, Charlotte! A tiny dinosaur has a wish for you.</p>
-        <button class="btn fox" data-play="wish">🧁 Make a wish</button>
-        <div class="games"><a class="btn fox" href="friends.html">★ BFF Monster Friends · Play</a>
-          <button class="cub-game" data-play="cubs">🦊 Find the Fox Cubs! · Match Pairs</button>
-          <button data-play="match">🦕 Dino Pairs</button>
-          <button data-play="hunt">🌲 Woodland Hide &amp; Seek</button>
-          <button data-play="music">🎵 Music Box</button>
-          <button data-play="tree">🎄 My Tree</button>
+      </div>
+      <div class="birthday-wish">
+        <div class="scene">
+          <img src="images/wish.png" alt="A fox brings a birthday cupcake to a little dinosaur beside the woodland mailbox.">
+          <button class="post" data-play="mail" aria-label="Open the woodland mailbox"></button>
+        </div>
+        <button data-play="wish"><span aria-hidden="true">🧁</span> Make a wish <span aria-hidden="true">✦</span></button>
+      </div>
+      <div class="choices">
+        <div class="games" aria-label="Birthday activities" role="group">
+          <a href="friends.html"><span aria-hidden="true">👾</span><strong>BFF Monster Friends</strong><em>Platform adventure</em></a>
+          <button data-play="cubs"><span aria-hidden="true">🦊</span><strong>Find the Fox Cubs!</strong><em>Match pairs</em></button>
+          <button data-play="match"><span aria-hidden="true">🦕</span><strong>Dino Pairs</strong><em>Memory game</em></button>
+          <button data-play="hunt"><span aria-hidden="true">🌲</span><strong>Woodland Hide &amp; Seek</strong><em>Spot the cubs</em></button>
+          <button data-play="music"><span aria-hidden="true">🎵</span><strong>Music Box</strong><em>Play a tune</em></button>
+          <button data-play="tree"><span aria-hidden="true">🎄</span><strong>My Tree</strong><em>Decorate</em></button>
         </div>
         <label>Forest season <select id="season">
           <option>Christmas</option><option>Spring</option><option>Summer</option><option>Autumn</option><option>Winter</option>

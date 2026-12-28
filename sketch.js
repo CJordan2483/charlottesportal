@@ -17,7 +17,7 @@
     const repaired=item.id==='pic-dragon'
     const name=item.querySelector('figcaption').textContent
     show(name,'<p></p><img class="original"><div class="games"></div>')
-    inside.querySelector('p').textContent=illustrated?(repaired?'AI reconstruction · partial date':'Storybook interpretation'):'Charlotte’s original'
+    inside.querySelector('p').textContent=illustrated?(repaired?'AI reconstruction · December 2025':'Storybook interpretation'):'Charlotte’s original'
     const image=inside.querySelector('img')
     image.src=illustrated?item.dataset.art:original.src
     image.alt=illustrated?name+' illustration':original.alt

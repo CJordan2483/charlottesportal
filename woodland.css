@@ -132,3 +132,65 @@ dialog:has(.page) .close{top:5px;right:5px}
  .page{animation:pageTurn .32s ease-out;transform-origin:left}
  @keyframes pageTurn{from{transform:perspective(950px) rotateY(-12deg);opacity:.55}}
 }
+
+/* Birthday clearing. Keep these tiles independent of story and game dialogs. */
+#corner .clearing{
+  grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);
+  gap:24px 30px;
+  background:radial-gradient(ellipse at top,#38645377,transparent 68%),linear-gradient(145deg,#164837,#092e2a);
+  border:1px solid #ddba6c;box-shadow:inset 0 0 0 5px #0e392f,inset 0 0 0 6px #f6db8d44,0 12px 30px #03161066;
+  padding:clamp(18px,3vw,34px)
+}
+#corner .birthday-title{grid-column:1/-1;text-align:center;position:relative}
+#corner .birthday-title small{color:#ffd48a;letter-spacing:.15em;font-weight:800}
+#corner .birthday-title h2{font:700 clamp(2rem,4.7vw,3.3rem)/1.12 Georgia,serif;color:#fff1ce;text-shadow:0 3px #0a2925;margin:6px auto 9px}
+#corner .birthday-title p{margin:0;color:#ffefd8}
+#corner .birthday-title:before,#corner .birthday-title:after{
+  content:"";position:absolute;top:0;left:0;width:21%;height:52px;
+  background:linear-gradient(90deg,#ffc468 19%,transparent 19% 21%,#ffa88d 21% 39%,transparent 39% 41%,#93eed3 41% 59%,transparent 59% 61%,#d9b6ff 61% 79%,transparent 79% 81%,#ffd675 81%);
+  clip-path:polygon(0 0,100% 0,90% 82%,80% 0,70% 65%,60% 0,50% 82%,40% 0,30% 65%,20% 0,10% 82%);
+  transform:rotate(-9deg);pointer-events:none
+}
+#corner .birthday-title:after{left:auto;right:0;transform:scaleX(-1) rotate(-9deg)}
+#corner .birthday-wish{text-align:center}
+#corner .scene{box-shadow:0 0 0 3px #ffe2a1,0 8px 22px #031c1b99;border-radius:16px}
+#corner [data-play=wish],#corner .games>*{
+  --tone:#ffcf76;--edge:#b66a29;
+  display:flex;align-items:center;justify-content:center;gap:5px;
+  color:#28302e;text-decoration:none;border:1px solid #fff8d8;
+  background:linear-gradient(#ffffff80,transparent 72%),var(--tone);
+  box-shadow:inset 0 2px 2px #fff9,inset 0 -3px 5px #4e241416,0 4px var(--edge),0 7px 10px #041a1b66;
+  border-radius:18px;line-height:1.18;transition:transform .18s,filter .18s
+}
+#corner [data-play=wish]{width:88%;max-width:360px;margin:18px auto 4px;min-height:56px;font-size:1.2rem;font-weight:800;gap:14px;color:#532c10}
+#corner [data-play=wish] span{font-size:1.5rem}
+#corner .games{grid-template-columns:repeat(2,minmax(0,1fr));gap:15px 12px;margin:0 auto 18px}
+#corner .games>*{flex-direction:column;padding:10px 5px;min-height:98px;font-size:1rem;text-align:center}
+#corner .games span{font-size:1.55rem;line-height:1.1}
+#corner .games strong{font-weight:800}
+#corner .games em{font:600 .78rem/1.2 system-ui;color:#34403e}
+#corner .games a{--tone:#d8bcff;--edge:#8563ad}
+#corner .games a span{background:url(images/monsters.svg) 0 0/400% auto no-repeat;font-size:0;width:31px;height:29px}
+#corner [data-play=match]{--tone:#99e9ce;--edge:#408b7e}
+#corner [data-play=hunt]{--tone:#cde99b;--edge:#789644}
+#corner [data-play=music]{--tone:#ffbbcd;--edge:#bd637f}
+#corner [data-play=tree]{--tone:#aee3ff;--edge:#528da9}
+#corner .choices label{display:inline-flex;align-items:center;gap:10px;color:#ffedc3;font-weight:700;flex-wrap:wrap;justify-content:center}
+#corner select{min-height:44px;border-color:#e8bf7688}
+@media(hover:hover){
+  #corner :is(.games>*,[data-play=wish]):hover{transform:translateY(-3px);filter:brightness(1.07)}
+}
+#corner :is(.games>*,[data-play=wish]):active{transform:translateY(3px)}
+@media(max-width:900px){
+  #corner .clearing{grid-template-columns:minmax(0,1fr);gap:22px}
+  #corner .birthday-wish,#corner .choices{width:100%;max-width:580px;margin:auto}
+  #corner .birthday-title:before,#corner .birthday-title:after{width:14%;height:30px}
+}
+@media(max-width:560px){
+  #corner{padding:0 9px}
+  #corner .birthday-title:before,#corner .birthday-title:after{display:none}
+  #corner .birthday-title small{font-size:.7rem}
+  #corner .games{gap:13px 9px}
+  #corner .games>*{font-size:.92rem}
+  #corner .games em{font-size:.72rem}
+}
