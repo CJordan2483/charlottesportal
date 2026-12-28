@@ -1,0 +1,51 @@
+#adventures .destinations .art14,.roomView{background:url(images/treehouse.png) center/cover}
+#adventures .destinations .art15,.mapView{background:url(images/world.png) center/cover}
+#adventures .destinations .art16{background:url(images/trail.png) 100% 0/202% 202%}
+#adventures .destinations :is(.art17,.art18){background:url(images/cloud-flight.png) center/cover;display:grid;place-items:center;font-size:clamp(24px,4vw,50px)}
+#adventures .art17:after{content:'🏁 🦊'}
+#adventures .art18:after{content:'🌠'}
+#activity:has(.vista){max-width:1000px}
+.vista{aspect-ratio:1.5;position:relative;border-radius:18px;box-shadow:0 0 0 3px #ebc77b,0 12px 24px #051d1a77;isolation:isolate}
+#activity button.pin{position:absolute;translate:-50% -50%;border-radius:50%;color:#fff7cf;background:#163d35ed;border:2px solid #ffe8a2;font:800 16px system-ui;width:42px;height:42px;min-height:0;padding:0;box-shadow:0 0 0 4px #ffe98c55,0 3px 6px #27183b66;z-index:2}
+#activity .roomView .pin{color:#53231b;background:#ffe39be8}
+#activity .pin:hover,#activity .pin:focus-visible{background:#95441d;color:white;box-shadow:0 0 16px #fff79e}
+#activity .roomView:not(.decorating) .pin:nth-child(3){top:26%!important;left:57%!important}
+.roomView.decorating{cursor:copy}
+.decorating .pin{display:none}
+.wallPicture{position:absolute;left:47.45%;top:6.5%;width:9.75%;height:21.6%;object-fit:contain;background:#fff1ce}
+.roomDecor,.litRoom:after{position:absolute;inset:0;pointer-events:none}
+.roomDecor span{position:absolute;translate:-50% -50%;font-size:clamp(24px,4.6vw,54px);filter:drop-shadow(0 3px 2px #311f2399)}
+.litRoom:after{content:"";bottom:93%;border-radius:70%;background:radial-gradient(circle,#fff 2px,#ffef88 4px,#ffc44255 7px,transparent 13px) 0 center/7% 100%;filter:drop-shadow(0 0 6px gold)}
+.linksList:not([hidden]){display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:20px}
+#activity .linksList button{background:#fff1cf;font-size:.94rem;padding:8px}
+#activity .roomMenu [aria-pressed=true]{outline:3px solid #ffdd7a}
+.bookDesk{border:5px double #d6a054;background:#fff4d7;color:#50321f;border-radius:16px;padding:14px;box-shadow:0 10px 22px #062e2c}
+.pageTitle{font:700 1.65rem Georgia;overflow-wrap:anywhere}
+.bookDesk :is(textarea,input){color:#3a2936;background:#fffaf1;border:1px solid #c39463;border-radius:12px;font:1.12rem/1.45 Georgia;padding:10px;width:100%;box-sizing:border-box}
+.bookDesk input{text-align:center;font:bold 1.4rem Georgia}
+.bookDesk select,#activity .speeds select{min-width:0;max-width:100%;min-height:44px;color:#ffedc7}
+.bookArt svg{touch-action:none;width:100%;display:block;border-radius:14px;cursor:crosshair}
+.bookWords{margin-top:12px;font:1.2rem/1.5 Georgia;white-space:pre-wrap;overflow-wrap:anywhere}
+.bookDesk button:disabled{opacity:.5}
+#activity .skyfield[data-land="1"]{background:linear-gradient(#161550ba,#25204688),url(images/cloud-flight.png) center/cover}
+#activity .skyfield[data-land="1"]:before{content:'';position:absolute;inset:0;background:radial-gradient(circle,#fff 1px,transparent 2px) 20px 10px/81px 101px,radial-gradient(circle,#ffefbf 1px,transparent 2px) 12px 44px/141px 67px}
+#activity .skyfield[data-land="2"]{background:linear-gradient(#fffec133,#68dbad33),url(images/trail.png) 0 0/202% 202%}
+#activity .comet{position:absolute;translate:-50% -50%;font-size:clamp(28px,4vw,46px);filter:drop-shadow(0 0 6px white);pointer-events:none}
+.redFlyer:before{content:'';position:absolute;left:82%;top:53%;width:180%;height:28%;z-index:-1;opacity:0;background:linear-gradient(#ff6764 16%,#ffb244 16% 33%,#ffe94c 33% 50%,#86e895 50% 67%,#60ceee 67% 84%,#ce81fc 84%);mask-image:linear-gradient(90deg,black,transparent);border-radius:50%}
+.soaring .redFlyer:before{opacity:.85}
+@media(min-width:761px){#adventures .destinations button:nth-child(14){grid-column:span 2}#adventures .destinations .art13{aspect-ratio:3;background-size:202% auto}}
+@media(prefers-reduced-motion:no-preference){
+ .skyfield.shower.soaring:before{content:"";pointer-events:none;position:absolute;width:9%;height:2px;background:#fff5be;box-shadow:80px 65px #ffdd98,-70px 110px #fff5be,170px -25px white;animation:skyRain 1s linear infinite}
+ @keyframes skyRain{from{left:100%;top:-20%;transform:rotate(-25deg)}to{left:-10%;top:85%;transform:rotate(-25deg)}}
+}
+@media(max-width:600px){
+ #activity button.pin{width:34px;height:34px;font-size:14px}
+ #activity .linksList button{font-size:.8rem;padding:4px;overflow-wrap:anywhere}
+ .linksList:not([hidden]){gap:11px 6px}
+ .vista{margin:0 -5px}
+ #adventures .route{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+ #activity .speeds select{font-size:.9rem;padding:4px}
+ .bookDesk{padding:8px}
+ .bookSelect select{flex:1 1 110px}
+ .roomDecor span{font-size:23px}
+}

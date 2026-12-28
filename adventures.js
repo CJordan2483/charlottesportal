@@ -1,8 +1,8 @@
 (() => {
   const root=document.getElementById('adventures')
   const find=q=>root.querySelector(q)
-  const pages=['island','library','paint','stickers','door','flight','creator','treasure','wishes','forest-music','paper','lagoon','snowpost','seasons']
-  const names=['Dino Discovery Island','Storybook Library','Creative Studio','Woodland Sticker Book','Secret Birthday Door','Above the Clouds','Animal Creator','Dad’s Treasure Hunt','Wishing Tree','Musical Forest','The World Charlotte Draws','Dino Island · Beyond the Falls','Monster Friends · Star Delivery','Four Seasons Sticker Hunt']
+  const pages=['island','library','paint','stickers','door','flight','creator','treasure','wishes','forest-music','paper','lagoon','snowpost','seasons','treehouse','map','author','duel','endless']
+  const names=['Dino Discovery Island','Storybook Library','Creative Studio','Woodland Sticker Book','Secret Birthday Door','Above the Clouds','Animal Creator','Dad’s Treasure Hunt','Wishing Tree','Musical Forest','The World Charlotte Draws','Dino Island · Beyond the Falls','Monster Friends · Star Delivery','Four Seasons Sticker Hunt','Charlotte’s Treehouse','Woodland World Map','Make a Storybook','Dad vs. Charlotte','Endless Skies']
   const prizes=[
     ['🦕','Sprout','Hatch the spotted egg on Dino Island.'],
     ['🦴','Fossil finder','Dig up both fossil pieces on the island.'],
@@ -36,9 +36,9 @@
   const earned=new Set(loadList('patches').filter(n=>Number.isInteger(n)&&prizes[n]))
   const tiles=pages.map((page,i)=>`<button data-go="${page}"><span class="vignette art${i}" aria-hidden="true">${i===3?'⭐':i===7?'🗝️': ''}</span><strong>${names[i]}</strong></button>`).join('')
   root.innerHTML=`<div id="pathsHome"><small>✦ FOX & DINO’S TRAIL MAP ✦</small><h2>Pick an adventure</h2>
-    <div class="destinations">${tiles}</div></div>
+    <div class="tools newTrails"><button data-go="treehouse">🏡 My treehouse</button><button data-go="map">🧭 World map</button><button data-go="author">✍️ Make a book</button><button data-go="duel">🏁 Dad vs. Charlotte</button></div><div class="destinations">${tiles}</div></div>
     <div id="playground" hidden>
-      <div class="route"><button data-go="home">← Adventures</button><button data-go="stickers" id="tally"></button></div>
+      <div class="route"><button data-go="home">← Adventures</button><button data-go="treehouse">🏡 Treehouse</button><button data-go="map">Map</button><button data-go="stickers" id="tally"></button></div>
       <h2 tabindex="-1" id="place"></h2><div id="activity"></div>
     </div><output id="earned" aria-live="polite"></output>`
   const area=find('#activity')
@@ -60,6 +60,7 @@
   }
   const forest=forestExtras({area,find,award,button:pathButton,loadList})
   const trip=journeys({area,find,go,button:pathButton,award,earned})
+  const home=woodlandHome({area,go,find,button:pathButton,earned,prizes})
   const extras=skyAdventures({area,go,award,find,button:pathButton})
   find('.destinations .art5').innerHTML=extras.creature
   find('.destinations .art6').innerHTML=extras.portrait()
@@ -73,7 +74,7 @@
     tally()
     if(i>=0){
       find('#place').textContent=names[i]
-      ;[island,library,paint,album,door,extras.flight,extras.creator,extras.hunt,forest.wishing,forest.band,trip.drawings,trip.lagoon,trip.christmas,trip.seasons][i]()
+      ;[island,library,paint,album,door,extras.flight,extras.creator,extras.hunt,forest.wishing,forest.band,trip.drawings,trip.lagoon,trip.christmas,trip.seasons,home.room,home.map,home.author,()=>extras.flight('duel'),()=>extras.flight('endless')][i]()
       find('#place').focus({preventScroll:true})
     }
     if(scroll)root.scrollIntoView({block:'start'})
@@ -296,5 +297,6 @@
   follow()
   window.addEventListener('hashchange',follow)
   document.getElementById('goldKey').onclick=()=>go('door')
+  document.querySelectorAll('a[href="#treehouse"]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();go('treehouse')}))
   document.querySelectorAll('a[href="#adventures"]').forEach(a=>a.addEventListener('click',()=>go('home')))
 })()

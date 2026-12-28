@@ -25,15 +25,20 @@ function skyAdventures({area,go,award,find,button}){
   let mode=0
   const runs=modes.map(()=>({score:0,time:0}))
 
-  function flight(){
+  const blank=()=>({time:0,score:0})
+  let rounds=[blank(),blank()],endlessRun=blank()
+  function flight(kind='flight'){
+    const duel=kind==='duel',endless=kind==='endless',special=duel||endless
+    const player=rounds[0].time>=30?1:0,who=['Charlotte','Dad'][player]
+    const level=special?2:mode
     area.innerHTML=`<div class="speeds" role="group" aria-label="Flight difficulty"></div><div class="skyfield" tabindex="0" role="group" aria-label="Flying field. Tap a height or use the arrow keys.">
       <div class="wisps"></div><div class="redFlyer">${creature}</div><div class="skyStar">${starShape}</div>
       <div class="skyCount"></div></div>
       <p class="tip" role="status"></p><div class="tools" id="flightKeys"></div>
       <div class="skyAudio"></div><a class="skyLink" href="gallery.html#pic-dragon">See Charlotte’s drawing</a>`
     const field=find('.skyfield'),fly=find('.redFlyer'),star=find('.skyStar'),tip=find('.tip'),bar=find('#flightKeys')
-    const [name,count,target,base,peak]=modes[mode]
-    const run=runs[mode],bestKey='flightBest'+mode
+    const [name,count,target,base,peak]=special?[duel?'Dad vs Charlotte':'Endless',3,Infinity,32,75]:modes[mode]
+    const run=duel?rounds[player]:endless?endlessRun:runs[mode],bestKey='flightBest'+mode
     let {score}=run
     let soundOn=storage.get('skySound')!=='off',bus,melody
     const audioButton=button('',()=>{
@@ -95,10 +100,23 @@ function skyAdventures({area,go,award,find,button}){
       }
     }
     const speeds=find('.speeds')
-    modes.forEach(([title,n],i)=>{
+    if(!special)modes.forEach(([title,n],i)=>{
       const b=button(title+' · '+n+'★',()=>{mode=i;go('flight')},speeds)
       b.setAttribute('aria-pressed',String(i===mode))
     })
+    const jump=(title,dest)=>button(title,()=>go(dest),speeds)
+    if(special)jump('Classic','flight')
+    if(!endless)jump('∞ Endless','endless')
+    if(!duel)jump('Dad vs Charlotte','duel')
+    const theme=document.createElement('select')
+    theme.setAttribute('aria-label','Flight scenery')
+    ;['Sunrise','Moonlight','Jungle'].forEach((label,i)=>theme.add(new Option(label,i)))
+    theme.selectedIndex=Math.min(2,Math.max(0,Number(storage.get('scenery'))||0))
+    theme.onchange=()=>{field.dataset.land=theme.selectedIndex;storage.set('scenery',theme.selectedIndex)}
+    speeds.append(theme);theme.onchange()
+    let magnet=0,nextMeteor=7,meteorX=-10,meteorY=0
+    const meteor=document.createElement('div')
+    meteor.className='comet';meteor.textContent='☄️';meteor.hidden=true;field.append(meteor)
     let y=50,goal=50,frame,last,playing=false,confirming=false
     const heights=[50,25,74,38,62]
     const down=new Set()
@@ -106,11 +124,16 @@ function skyAdventures({area,go,award,find,button}){
     const stars=Array.from({length:count},(_,i)=>{
       const node=i?star.cloneNode(true):star
       if(i)field.append(node)
-      return {node,x:-28-i*(110/count),sy:pattern[(score+i)%pattern.length]}
+      return {node,origin:pattern[(score+i)%pattern.length],x:-28-i*(110/count),sy:pattern[(score+i)%pattern.length]}
     })
     let sequence=score+count
-    const speed=()=>score===0&&stars[0].x<60?22:base+(peak-base)*score/(target-1)
-    const tell=()=>find('.skyCount').textContent='★ '+score+' / '+target+' · '+(speed()/22).toFixed(1)+'×'
+    const speed=()=>special?run.time<4?22:Math.min(peak,base+(run.time-4)*(duel?1.5:.8)):score===0&&stars[0].x<60?22:base+(peak-base)*score/(target-1)
+    let hud=''
+    const tell=()=>{
+      const label=(duel?who+' · '+Math.ceil(Math.max(0,30-run.time))+'s · ':endless?'∞ · ':'')+
+        (special?'★ '+score:'★ '+score+' / '+target+' · '+(speed()/22).toFixed(1)+'×')+(magnet>0?' 🧲':'')
+      if(label!==hud){find('.skyCount').textContent=label;hud=label}
+    }
     const draw=()=>{
       fly.style.top=y+'%';fly.style.rotate=Math.max(-14,Math.min(14,(y-goal)*.6))+'deg'
       for(const {node,x,sy} of stars){node.style.left=x+'%';node.style.top=sy+'%'}
@@ -140,22 +163,66 @@ function skyAdventures({area,go,award,find,button}){
       if(mode<modes.length-1)button('Try '+modes[mode+1][0],()=>{mode++;go('flight')},bar)
       button('Sticker book',()=>go('stickers'),bar)
     }
+    function results(){
+      stop();bar.replaceChildren();speeds.hidden=false
+      if(duel){
+        const [a,b]=rounds.map(r=>r.score)
+        const bestKey='duelBest'+player
+        storage.set(bestKey,Math.max(score,Number(storage.get(bestKey))||0))
+        if(!player){
+          tip.textContent='Charlotte caught '+a+'! Pass the device to Dad for the same 30-second course.'
+          button('Dad’s turn',()=>go('duel'),bar)
+          return
+        }
+        tip.textContent='Charlotte '+a+' · Dad '+b+' — '+(a===b?'A draw!':a>b?'Charlotte wins!':'Dad wins!')
+        if(storage.get('duelBest0')!=null&&storage.get('duelBest1')!=null)
+          tip.textContent+=' · Bests on this device: Charlotte '+storage.get('duelBest0')+', Dad '+storage.get('duelBest1')
+        button('Rematch',()=>{rounds=[blank(),blank()];go('duel')},bar)
+      }else{
+        const best=Math.max(score,Number(storage.get('marathon'))||0)
+        storage.set('marathon',best)
+        tip.textContent='You landed with '+score+' stars! Personal best · '+best
+        button('New flight',()=>{endlessRun=blank();go('endless')},bar)
+      }
+    }
     function tick(now){
       if(!playing)return
       const dt=Math.max(0,Math.min(.05,(now-last)/1000));last=now
-      if(down.size)goal=Math.min(88,Math.max(12,goal+dt*(100+mode*28)*(Number(down.has('ArrowDown'))-Number(down.has('ArrowUp')))))
-      y+=Math.sign(goal-y)*Math.min(Math.abs(goal-y),dt*(80+mode*35))
+      if(down.size)goal=Math.min(88,Math.max(12,goal+dt*(100+level*28)*(Number(down.has('ArrowDown'))-Number(down.has('ArrowUp')))))
+      y+=Math.sign(goal-y)*Math.min(Math.abs(goal-y),dt*(80+level*35))
       run.time+=dt
+      if(duel&&run.time>=30){run.time=30;results();return}
       const distance=speed()*dt
+      if(special){
+        magnet=Math.max(0,magnet-dt)
+        if(run.time>=nextMeteor){
+          nextMeteor+=7;meteorX=-6;meteorY=nextMeteor%2?22:78;meteor.hidden=false
+        }
+        if(!meteor.hidden){
+          meteorX+=dt*53
+          meteor.style.left=meteorX+'%';meteor.style.top=meteorY+'%'
+          if(Math.abs(meteorX-69)<10&&Math.abs(y-meteorY)<16){magnet=4;meteor.hidden=true;sparkle(false)}
+          else if(meteorX>110)meteor.hidden=true
+        }
+        field.classList.toggle('shower',!meteor.hidden)
+        tell()
+      }
       for(const s of stars){
         s.x+=distance
-        if(Math.abs(s.x-69)<9&&Math.abs(y-s.sy)<14){
+        if(special)s.sy=s.origin+7*Math.sin(run.time*2.5+s.origin)
+        if(duel&&s.x>105){
+          s.x-=110;s.node.hidden=false;s.origin=pattern[sequence++%pattern.length]
+        }
+        if(!s.node.hidden&&Math.abs(s.x-69)<9&&Math.abs(y-s.sy)<(magnet>0?45:14)){
           run.score=++score
           if(score<target)sparkle(false)
           tell()
           if(score===target){finish();enableAudio();sparkle(true);return}
+          if(duel){s.node.hidden=true;continue}
           s.x=count===1?-6:s.x-110
           s.sy=count===1?heights[score]:pattern[sequence++%pattern.length]
+          s.origin=s.sy
+          if(special)continue
           tip.textContent=count===1?['','Head up toward the next one.','Glide low over the river.','Two more!','One last star!'][score]:
             (target-score)+' left · The wind is picking up!'
         }else if(s.x>105){s.x-=110}
@@ -164,6 +231,7 @@ function skyAdventures({area,go,award,find,button}){
     }
     function start(){
       confirming=false
+      if(duel&&run.time>=30||endless&&run.landed){results();return}
       if(score>=target){finish();return}
       if(playing)return
       if(window.history && !history.state?.skyFlight){
@@ -175,8 +243,10 @@ function skyAdventures({area,go,award,find,button}){
       button('↑ Up',()=>goal=Math.max(12,goal-16),bar)
       button('↓ Down',()=>goal=Math.min(88,goal+16),bar)
       button('Pause',pause,bar);button('Quit',quit,bar)
+      if(endless)button('Land',()=>{run.landed=true;results()},bar)
       field.classList.add('soaring')
       tip.textContent='Stars fly in from the left. Tap or drag to steer. Missed stars come back!'
+      if(special)tip.textContent='Catch a comet for four seconds of star magnet power!'
       field.focus({preventScroll:true})
       last=performance.now();frame=requestAnimationFrame(tick)
     }
@@ -200,8 +270,15 @@ function skyAdventures({area,go,award,find,button}){
     draw();tell()
     tip.textContent='The little red creature flew right off Charlotte’s page! Help it gather the stars among the purple clouds.'
     if(count>1)tip.textContent=count+' stars in the sky. Catch '+target+' as the wind speeds up to '+(peak/22).toFixed(1)+'×!'
+    if(special){
+      tip.textContent=duel?who+' flies next. Most stars in 30 seconds wins!':'Fly as long as you like. Land to record a personal best.'
+      if(duel&&run.time>=30||endless&&run.landed){results();return}
+    }
     if(score===target)finish()
-    else button(score?'Continue flying':'Take flight',start,bar)
+    else {
+      button(score?'Continue flying':duel?who+' · Take flight':'Take flight',start,bar)
+      button('Quit',quit,bar)
+    }
   }
   const labels=['Friend','Colour','Hat','Wings','Extra']
   const choices=[['Fox','Dino','Monster'],['Mango','Mint','Lilac','Berry','Sky'],['None','Crown','Party','Beanie'],['None','Fairy','Dragon'],['None','Scarf','Bow']]
