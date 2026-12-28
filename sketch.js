@@ -27,6 +27,7 @@
     action('Next →',()=>move(1),controls)
     if(item.id==='pic-monsters') action('Unfold the drawing',()=>{modal.close();fold(true);$('#monsters').scrollIntoView()})
     if(item.dataset.art) action(illustrated?'See the original':repaired?'See reconstruction':'See the illustration',()=>zoom(index,!illustrated))
+    if(repaired)action('Fly above the clouds',()=>{location.href='index.html#flight'},controls)
     let x
     image.ontouchstart=e=>{if(e.touches.length===1)x=e.touches[0].clientX;else x=null}
     image.ontouchend=e=>{

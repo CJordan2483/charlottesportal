@@ -1,8 +1,8 @@
 (() => {
   const root=document.getElementById('adventures')
   const find=q=>root.querySelector(q)
-  const pages=['island','library','paint','stickers','door']
-  const names=['Dino Discovery Island','Storybook Library','Creative Studio','Woodland Sticker Book','Secret Birthday Door']
+  const pages=['island','library','paint','stickers','door','flight','creator','treasure','wishes','forest-music']
+  const names=['Dino Discovery Island','Storybook Library','Creative Studio','Woodland Sticker Book','Secret Birthday Door','Above the Clouds','Animal Creator','Dad’s Treasure Hunt','Wishing Tree','Musical Forest']
   const prizes=[
     ['🦕','Sprout','Hatch the spotted egg on Dino Island.'],
     ['🦴','Fossil finder','Dig up both fossil pieces on the island.'],
@@ -12,14 +12,19 @@
     ['🖌️','Paint pal','Make a mark in the Creative Studio.'],
     ['🧁','Cake for two','Unwrap the berry parcel behind the golden door.'],
     ['🎈','Sky rider','Open the sky parcel behind the golden door.'],
-    ['🦊','Little Fox','Open the forest parcel behind the golden door.']
+    ['🦊','Little Fox','Open the forest parcel behind the golden door.'],
+    ['🌠','Cloud glider','Finish any Above the Clouds flight.'],
+    ['🐾','Paw print','Keep a friend in Animal Creator.'],
+    ['🐉','Treasure dragon','Open Dad’s treasure chest.'],
+    ['🌙','Wish keeper','Hang a wish on the Wishing Tree.'],
+    ['🎶','Forest musician','Record a tune in the Musical Forest.']
   ]
   const loadList=key=>{
     try{const data=JSON.parse(storage.get(key));if(Array.isArray(data))return data}catch{}
     return []
   }
   const earned=new Set(loadList('patches').filter(n=>Number.isInteger(n)&&prizes[n]))
-  const tiles=pages.map((page,i)=>`<button data-go="${page}"><span class="vignette art${i}" aria-hidden="true">${i===3?'⭐': ''}</span><strong>${names[i]}</strong></button>`).join('')
+  const tiles=pages.map((page,i)=>`<button data-go="${page}"><span class="vignette art${i}" aria-hidden="true">${i===3?'⭐':i===7?'🗝️': ''}</span><strong>${names[i]}</strong></button>`).join('')
   root.innerHTML=`<div id="pathsHome"><small>✦ FOX & DINO’S TRAIL MAP ✦</small><h2>Pick an adventure</h2>
     <div class="destinations">${tiles}</div></div>
     <div id="playground" hidden>
@@ -43,7 +48,12 @@
     b.textContent=label;b.onclick=fn;parent.append(b)
     return b
   }
+  const forest=forestExtras({area,find,award,button:pathButton,loadList})
+  const extras=skyAdventures({area,go,award,find,button:pathButton})
+  find('.destinations .art5').innerHTML=extras.creature
+  find('.destinations .art6').innerHTML=extras.portrait()
   function go(page,scroll=true){
+    extras.leave();forest.leave()
     const i=pages.indexOf(page)
     find('#pathsHome').hidden=i>=0
     find('#playground').hidden=i<0
@@ -52,7 +62,7 @@
     tally()
     if(i>=0){
       find('#place').textContent=names[i]
-      ;[island,library,paint,album,door][i]()
+      ;[island,library,paint,album,door,extras.flight,extras.creator,extras.hunt,forest.wishing,forest.band][i]()
       find('#place').focus({preventScroll:true})
     }
     if(scroll)root.scrollIntoView({block:'start'})
