@@ -126,24 +126,42 @@ function action(label,run,parent=inside){
 
 // A double-clicked local preview cannot fetch adjacent files in most browsers.
 const postcard = location.protocol === 'file:' ?
-  Promise.resolve('Happy birthday, Charlotte! Follow the tiny dinosaur tracks to the birthday clearing. I saved you a cupcake!\n\nLittle Fox 🐾') :
+  Promise.resolve("A postcard from the forest\n\nIf a dinosaur knocks on your door wearing a Christmas hat, check his pockets. I sent him with a cupcake and he’s been gone an awfully long time.\n\nHappy birthday, Charlotte! May your next drawing take us somewhere we’ve never been.\n\nWith love and a very muddy paw print,\nLittle Fox 🐾\r\n") :
   fetch('postcard.txt',{cache:'no-cache'})
   .then(r => r.ok ? r.text() : '').catch(()=>'')
 const mailbox = $('.hero .fox')
-postcard.then(note=>{
-  if(note && storage.get('seen') !== note && !location.protocol.startsWith('file')){
-    mailbox.textContent = '🚩 Little Fox Mailbox · New'
-  }
-})
 async function mail(){
-  show('Little Fox Mailbox','<p>Opening the envelope…</p>')
+  show('Little Fox Mailbox','<p>Little Fox is checking the post…</p>')
   const note = await postcard
-  if(!modal.open || $('#heading').textContent !== 'Little Fox Mailbox') return
-  inside.innerHTML = '<div class="letter"></div><p>Public forest postcard</p>'
-  $('.letter').textContent = note || 'Little Fox is out on delivery. Try again later!'
-  if(note) storage.set('seen',note)
-  mailbox.textContent = '💌 Little Fox Mailbox'
-  action('Visit the birthday clearing',()=>{modal.close(); location.hash='corner'})
+  if(!modal.open || $('#heading').textContent !== 'Little Fox Mailbox')return
+  if(!note){
+    inside.textContent='Little Fox is out on delivery. Try again later!'
+    return
+  }
+  inside.innerHTML='<button class="envelope"><b aria-hidden="true">♥</b>Open the letter</button><p>Public forest postcard</p>'
+  $('.envelope').onclick=()=>{
+    inside.innerHTML='<div class="letter" tabindex="-1"></div><p>Public forest postcard</p><div class="mailActions"></div>'
+    $('.letter').textContent=note
+    $('.letter').focus()
+    storage.set('seen',note)
+    delivery.mark(false)
+    action('Visit the birthday clearing',()=>{modal.close();location.hash='corner'},$('.mailActions'))
+    action('Unwrap a surprise',()=>{
+      const gifts=[
+        'Draw a fox who wears a scarf twice as long as a train. Where does the other end go?',
+        'Why did Dino bring a spoon to the forest? He heard there was a snow flurry with sprinkles!',
+        'Draw a flower big enough for Dino to nap inside. Who is hiding under its leaves?',
+        'Little Fox found a glowing pebble. Draw the secret world inside it.',
+        'Dino collected every red leaf he could find. Can you turn them into a dragon?'
+      ]
+      const gift=document.createElement('p')
+      gift.className='letter'
+      gift.textContent=gifts[[0,2,3,4,1][season.selectedIndex]]
+      $('.mailActions').before(gift)
+      $('.mailActions').lastElementChild.remove()
+      gift.scrollIntoView({block:'nearest'})
+    },$('.mailActions'))
+  }
 }
 
 function wish(){
@@ -225,24 +243,33 @@ function tree(){
 }
 
 let context
-function music(){
-  show('Woodland Music Box','<p>Tap the coloured bells to play your own tune.</p><div class="keys"></div>')
-  ;['C','D','E','G','A','C↑'].forEach((name,i)=>{
-    const key=action(name,()=>{
+function music(short=false){
+  short=short===true
+  const steps=short?[0,2,4,7,9,12]:[0,2,4,5,7,9,11,12]
+  const names=['C','','D','','E','F','','G','','A','','B','C↑']
+  show('Woodland Music Box','<p>Tap the coloured bells to play your own tune.</p><div class="keys"></div><output id="pitch" aria-live="polite"></output>')
+  const keys=inside.querySelector('.keys')
+  keys.style.setProperty('--count',steps.length)
+  keys.style.setProperty('--columns',steps.length/2)
+  steps.forEach(step=>{
+    const frequency=440*2**((3+step)/12)
+    const key=action(names[step],async()=>{
       context ??= new AudioContext()
-      context.resume()
+      await context.resume()
       const bell=context.createOscillator(), volume=context.createGain()
-      bell.frequency.value=[523,587,659,784,880,1047][i]
+      bell.frequency.value=frequency
       const now=context.currentTime
       volume.gain.setValueAtTime(0,now)
-      volume.gain.linearRampToValueAtTime(.13,now+.012)
-      volume.gain.exponentialRampToValueAtTime(.0001,now+1.4)
+      volume.gain.linearRampToValueAtTime(.11,now+.008)
+      volume.gain.exponentialRampToValueAtTime(.0001,now+.85)
       bell.connect(volume).connect(context.destination)
-      bell.start();bell.stop(now+1.5)
-    },$('.keys'))
+      bell.start(now);bell.stop(now+.9)
+      if(keys.isConnected)$('#pitch').textContent=names[step][0]+(step===12?'6':'5')+' · '+frequency.toFixed(2)+' Hz'
+    },keys)
     key.className=''
-    key.style.background='hsl('+i*55+' 85% 78%)'
+    key.style.background='hsl('+step*27+' 85% 78%)'
   })
+  action(short?'Play all eight bells':'Try the original six bells',()=>music(!short))
 }
 
 function story(){

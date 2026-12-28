@@ -9,10 +9,12 @@
   <!-- Fonts -->
   <link rel="stylesheet" href="style.css?v=phase1">
   <link rel="stylesheet" href="woodland.css?v=birthday2">
-  <script src="woodland.js?v=phase1" defer></script>
+  <script src="woodland.js?v=foxpost" defer></script>
   <script src="star.js?v=1" defer></script>
   <link rel="stylesheet" href="peek.css?v=sketchbook2">
   <script src="peek.js?v=sketchbook2" defer></script>
+  <link rel="stylesheet" href="delivery.css">
+  <script src="delivery.js" defer></script>
 </head>
 <body>
 
@@ -64,6 +66,19 @@
       </div>
     </div>
   </main>
+  <section id="mailroom" aria-labelledby="foxPost">
+    <div class="panel">
+      <small>✦ SPECIAL DELIVERY ✦</small>
+      <h2 id="foxPost">Little Fox Mailbox</h2>
+      <div id="delivery"></div>
+      <output id="trailNote" aria-live="polite"></output>
+      <div class="cta">
+        <button class="btn fox" id="readNote" data-play="mail">Read postcard</button>
+        <button class="btn ghost" id="replay">↻ Replay delivery</button>
+        <label>Season<select id="trailSeason"></select></label>
+      </div>
+    </div>
+  </section>
   <section id="corner">
     <div class="panel clearing">
       <div class="birthday-title">

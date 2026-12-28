@@ -1,0 +1,62 @@
+#mailroom{text-align:center;scroll-margin-top:95px}
+#mailroom .panel{background:radial-gradient(ellipse at top,#235344,#0c302b);border:1px solid #e5b864a8;padding:clamp(12px,3vw,30px)}
+#mailroom h2{font:700 clamp(1.8rem,4vw,2.8rem) Georgia;color:#fff1cb;margin:6px auto 18px}
+#delivery{position:relative;overflow:hidden;isolation:isolate;border-radius:18px;box-shadow:0 0 0 2px #ebce90,0 10px 24px #001e20aa}
+#delivery svg{display:block;width:100%}
+#delivery .spot{position:absolute;min-width:36px;min-height:36px;border:0;background:transparent;border-radius:40%;padding:0;touch-action:manipulation}
+#delivery .spot:hover{background:radial-gradient(#ffeba03b,transparent 70%)}
+#delivery .fir{left:8%;top:5%;width:13%;height:52%}
+#delivery .door{left:14%;top:75%;width:10%;height:25%;transform:translate(-50%,-50%)}
+#delivery .fox-run{left:46%;top:31%;width:21%;height:55%}
+#delivery .box{left:68%;top:18%;width:14%;height:63%}
+#delivery .trike{left:82%;top:19%;width:17%;height:65%}
+#delivery i{position:absolute;pointer-events:none;color:#ffe08c;font:22px Georgia}
+#delivery .flag{transform:rotate(85deg);transition:transform .5s}
+#delivery.unread .flag{transform:none}
+#delivery .mailGlow{opacity:0}
+#delivery.unread .mailGlow{opacity:.9}
+#delivery .nod,#delivery .tail,#delivery .stride{transform-box:fill-box;transform-origin:50% 95%}
+#delivery .tail{transform-origin:right center}
+#delivery.lit #pineLights{filter:drop-shadow(0 0 6px #ffd576)}
+#delivery:not([data-scene=Christmas]):not(.lit) #pineLights circle{opacity:0}
+#trailNote{display:block;margin:17px auto 12px;color:#ffedc5;line-height:1.4}
+#mailroom .cta{align-items:center;justify-content:center;flex-wrap:wrap;display:flex;gap:12px}
+#mailroom label{font-size:.92rem}
+#trailSeason{margin-left:6px;min-height:44px}
+#mailroom .btn{min-height:46px}
+#inside .envelope{display:block;position:relative;width:min(95%,340px);aspect-ratio:1.75;margin:24px auto;border:2px solid #ffda8a;background:linear-gradient(35deg,#ffdda1 49%,transparent 50%),linear-gradient(-35deg,#f8d391 49%,#fff3ce 50%);border-radius:12px;box-shadow:0 9px 22px #001d1c99;color:#53301e;font:bold 1.12rem Georgia}
+.envelope:before{content:"";position:absolute;inset:0;clip-path:polygon(0 0,100% 0,50% 64%);background:#fff1cf}
+.envelope b{position:relative;display:block;font:2rem Georgia;color:#fff1b6;background:#be3f43;border:3px double #ffe999;border-radius:100%;width:55px;line-height:49px;margin:12% auto 8px}
+.letter{transform-origin:top;box-shadow:inset 0 0 0 5px #ffedbf,inset 0 0 0 6px #d1a967}
+#inside .mailActions{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+#inside .keys{display:grid;grid-template-columns:repeat(var(--count),minmax(0,1fr));gap:4px}
+#inside .keys button{min-width:0;padding:0;border:1px solid #fffdc3;border-radius:12px;box-shadow:inset 0 -5px #35204327;touch-action:manipulation;font-weight:bold}
+#inside .keys button:active{transform:translateY(3px)}
+@media(max-width:490px){#inside .keys{grid-template-columns:repeat(var(--columns),1fr)}#inside .keys button{height:70px}}
+@media(prefers-reduced-motion:no-preference){
+ #delivery.running .stride{animation:trot .33s ease-in-out infinite}
+ #delivery.running .tail{animation:wag .44s ease-in-out infinite}
+ #delivery.running .packet{animation:postFlight 3.25s both}
+ #delivery #flurry text{animation:fall 9s linear infinite}
+ #delivery #pineLights circle:nth-child(odd){animation:twinkle 2s alternate infinite}
+ #delivery .nod{animation:peek 6s ease-in-out infinite}
+ .letter{animation:openPaper .48s ease-out}
+ @keyframes openPaper{from{transform:perspective(700px) rotateX(-65deg);opacity:.4}}
+ @keyframes fall{from{transform:translate(0,-260px)}to{transform:translate(32px,260px)}}
+ @keyframes trot{50%{transform:translateY(-8px) rotate(3deg)}}
+ @keyframes wag{50%{transform:rotate(17deg)}}
+ @keyframes peek{50%{transform:rotate(6deg)}}
+ @keyframes postFlight{0%,74%{opacity:1;transform:translate(0,0)}94%,100%{transform:translate(58px,-72px);opacity:0}}
+ @keyframes twinkle{to{fill:#fff;stroke:#ffda66;stroke-width:3}}
+ #delivery:not(.running) .packet{opacity:0}
+}
+
+#pitch{display:block;min-height:2em;color:#ffe095}
+#delivery{aspect-ratio:800/260}
+#delivery svg{height:100%}
+#mailroom .cta button{cursor:pointer}
+@media(max-width:500px){
+  #delivery .spot{min-width:40px;min-height:40px}
+  #mailroom .cta{gap:9px}
+  #mailroom .cta button{font-size:.92rem;padding:12px}
+}
