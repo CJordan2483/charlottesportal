@@ -1,11 +1,37 @@
 html{scroll-padding-top:90px}
 button,select{font:inherit;cursor:pointer;color:inherit}
 button:focus-visible,a:focus-visible,select:focus-visible{outline:3px solid #ffcf72;outline-offset:3px}
-.brand .title{color:#ffdf9b;font-size:clamp(1.1rem,3vw,1.65rem);text-shadow:0 2px 14px #ffc86744}
-.brand img{object-fit:cover;border:2px solid #ffcf7b;border-radius:50%}
-.links a,.games button,select,.close{border:1px solid #87d9b957;background:#164638;color:#ffebc1;font-weight:bold;border-radius:18px;padding:10px 15px}
-.links a:hover,.games button:hover,.teal{background:#95efd0;color:#103830}
-.menu{display:none}
+.nav{background:linear-gradient(#143d32fa,#092a21f5);border-bottom:1px solid #e7bf6766;box-shadow:0 4px 20px #03191055}
+.brand .title{
+  font-size:clamp(1.1rem,3vw,1.85rem);line-height:1.25;position:relative;
+  color:#ffdf9b;background:linear-gradient(#fffce4 15%,#ffe2a3 50%,#f6b44d 84%);
+  background-clip:text;-webkit-text-fill-color:transparent;
+  filter:drop-shadow(0 1px 0 #bc7028) drop-shadow(0 3px 0 #542a0b) drop-shadow(0 0 9px #ffbc4555)
+}
+.brand .title::after{content:'✦';position:absolute;right:-.85em;top:-.2em;font-size:.6em;-webkit-text-fill-color:#fff4a8;animation:twinkle 4s ease-in-out infinite}
+@keyframes twinkle{50%{opacity:.45;transform:scale(.65) rotate(90deg)}}
+.crest{width:50px;aspect-ratio:1;border-radius:50%;border:2px solid #ffe293;background:#12362b url(images/mainlogo.png) 71% 84% / 380% auto;box-shadow:0 0 0 3px #986426,0 0 16px #f5c36c88;transition:.3s}
+.brand:hover .crest{transform:rotate(-9deg)}
+.links{gap:10px}
+.nav .links :is(a,button),.nav .menu{
+  --tone:#ffca68;display:inline-flex;align-items:center;justify-content:center;gap:7px;
+  color:#152e29;font-weight:700;border:1px solid color-mix(in srgb,var(--tone),white 50%);
+  background:linear-gradient(color-mix(in srgb,var(--tone),white 66%) 0%,color-mix(in srgb,var(--tone),white 22%) 46%,var(--tone) 51%,color-mix(in srgb,var(--tone),black 12%) 100%);
+  border-radius:16px;padding:10px 14px;line-height:1.4;min-height:44px;box-sizing:border-box;
+  box-shadow:inset 0 2px 1px #ffffffd9,inset 0 -3px 3px #65280024,0 4px 0 color-mix(in srgb,var(--tone),black 40%),0 7px 13px #02191099;
+  transition:transform .18s,box-shadow .18s
+}
+.links a:nth-child(2){--tone:#ceb7fc}
+.links a:nth-child(3){--tone:#78dfeb}
+.links a:nth-child(4){--tone:#93e4ae}
+.links button{--tone:#ff9e8d}
+.links svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;transition:transform .3s}
+.nav .links :is(a,button):hover,.nav .menu:hover{transform:translateY(-2px);color:#092921;box-shadow:inset 0 3px 2px white,inset 0 -2px 3px #65300022,0 4px 0 color-mix(in srgb,var(--tone),black 35%),0 0 18px color-mix(in srgb,var(--tone),transparent 45%)}
+.links :hover svg{transform:rotate(-12deg) scale(1.12)}
+.nav .links :is(a,button):active,.nav .menu:active{transform:translateY(2px);box-shadow:inset 0 2px 4px #45300044,0 1px 0 var(--tone)}
+.nav .menu{display:none}
+.games button,select,.close{border:1px solid #87d9b957;background:#164638;color:#ffebc1;font-weight:bold;border-radius:18px;padding:10px 15px}
+.games button:hover,.teal{background:#95efd0;color:#103830}
 .hero{margin-top:22px}
 .hero-card{padding:22px;background:radial-gradient(ellipse at 50% 25%,#256451,#123a2cd9 70%),#103324}
 .grove{position:relative;width:min(100%,590px);margin:auto}
@@ -43,20 +69,29 @@ dialog h2{padding:0 32px}
 .pine button{border:0;border-radius:50%;background:#246342;font-size:26px;width:48px;height:48px;padding:0}
 .pine div{width:100%;display:flex;justify-content:center;gap:3px}
 .trunk{width:32px;height:28px;margin:-12px auto 20px;border-radius:0 0 6px 6px;background:linear-gradient(90deg,#834724,#ce8e51 35%,#a26234 65%,#773d23);box-shadow:inset 0 4px 6px #44230d55}
+@media(max-width:990px){
+ .nav .links{display:none;position:absolute;right:10px;top:100%;padding:14px;background:#082d21;border-radius:16px}
+ .nav .menu{display:block}
+ .nav .inner{justify-content:space-between}
+ .menu[aria-expanded=true]+.links{display:grid;grid-template-columns:1fr 1fr}
+}
 @media(max-width:850px){
  .clearing{grid-template-columns:1fr}
  .nav .inner{justify-content:space-between;padding:8px 12px;gap:4px}
- .menu{display:block;padding:10px}
- .links{display:none;position:absolute;right:10px;top:100%;padding:12px;background:#082d21;border-radius:16px}
- .menu[aria-expanded=true]+.links{display:grid;grid-template-columns:1fr 1fr}
+ .nav .menu{display:block;padding:8px 10px}
+ .nav .links button{grid-column:1/-1}
+ .nav .links{gap:12px}
+ .brand .title{font-size:clamp(1rem,5.4vw,1.55rem)}
+ .nav .crest{width:32px}
+ .nav .inner{padding:10px 12px}
  .hero,section{padding:0 10px;margin:14px auto}
  .hero-card,.clearing,dialog{padding:12px}
  .brand{gap:6px}
- .brand img{width:36px;height:36px}
+
  .hero h1{line-height:1.15;margin-bottom:12px}
  .cta{gap:8px}
  .cta .btn{padding:12px}
  .hero .fox{width:100%}
  .grid{gap:8px}
 }
-@media(prefers-reduced-motion:reduce){*,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}#weather{display:none}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}#weather{display:none}}
