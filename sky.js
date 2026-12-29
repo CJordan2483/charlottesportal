@@ -152,7 +152,7 @@ function skyAdventures({area,go,award,find,button}){
       bar.replaceChildren();button('Resume',start,bar);button('Quit',quit,bar)
     }
     function finish(){
-      stop();award(9);stars.forEach(s=>s.node.hidden=true)
+      stop();stars.forEach(s=>s.node.hidden=true)
       const previous=Number(storage.get(bestKey))
       if(!previous||run.time<previous)storage.set(bestKey,run.time)
       speeds.hidden=false
@@ -217,7 +217,7 @@ function skyAdventures({area,go,award,find,button}){
           run.score=++score
           if(score<target)sparkle(false)
           tell()
-          if(score===target){finish();enableAudio();sparkle(true);return}
+          if(score===target){award(9);finish();enableAudio();sparkle(true);return}
           if(duel){s.node.hidden=true;continue}
           s.x=count===1?-6:s.x-110
           s.sy=count===1?heights[score]:pattern[sequence++%pattern.length]
@@ -327,7 +327,8 @@ function skyAdventures({area,go,award,find,button}){
     button('Surprise me',()=>selects.forEach((sel,i)=>{sel.selectedIndex=Math.floor(Math.random()*choices[i].length);sel.onchange()}),tools)
     button('Keep this friend',()=>{
       const raw=JSON.stringify(picks)
-      storage.set('critter',raw);award(10)
+      if(storage.get('critter')!==raw)award(10)
+      storage.set('critter',raw)
       find('.tip').textContent=storage.get('critter')===raw?'Saved in this browser. Come back to change their outfit!':'Kept for this visit. Download a picture to save your friend.'
     },tools)
     button('Download PNG',()=>{
@@ -355,7 +356,7 @@ function skyAdventures({area,go,award,find,button}){
     area.innerHTML='<div class="treasureMap"><small>✦ A TRAIL FROM DAD ✦</small><div class="tokens"></div><p class="tip" role="status"></p><div class="tools"></div></div>'
     const tools=find('.tools'),tip=find('.tip')
     find('.tokens').textContent=clues.map((c,i)=>step>i?c[2]:'◌').join('   ·   ')
-    function advance(n){step=n;storage.set('treasureStep',n);go('treasure')}
+    function advance(n){if(n===4&&step===3)award(11);step=n;storage.set('treasureStep',n);go('treasure')}
     if(step<3){
       tip.textContent='Clue '+(step+1)+' of 3  ·  '+clues[step][1]
       const [where,,symbol,name]=clues[step]
@@ -368,7 +369,6 @@ function skyAdventures({area,go,award,find,button}){
       const chest=button('',()=>advance(4),tools)
       chest.innerHTML='<svg width="128" height="98" viewBox="0 0 128 98" aria-hidden="true"><g stroke="#753921" stroke-width="4" stroke-linejoin="round"><path fill="#a85835" d="M9 88V40Q9 10 36 10H92Q119 10 119 40V88Z"/><path d="M9 61H119M9 76H119"/><path d="M23 89V15H35V89M93 89V15H105V89M5 38H123V50H5Z" fill="#ffdc5a"/><rect x="50" y="35" width="28" height="28" rx="7" fill="#fff095"/><path d="M64 47v8" stroke-width="6"/></g></svg><br>Unlock the treasure chest'
     }else{
-      award(11)
       tip.textContent='A treasure dragon! It guards a tiny book with one blank page. Draw the treasure you would leave for the next explorer.'
       button('Draw my treasure',()=>go('paint'),tools)
       button('See the dragon sticker',()=>go('stickers'),tools)

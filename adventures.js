@@ -33,24 +33,23 @@
     try{const data=JSON.parse(storage.get(key));if(Array.isArray(data))return data}catch{}
     return []
   }
-  const earned=new Set(loadList('patches').filter(n=>Number.isInteger(n)&&prizes[n]))
+  const collection=stickerStudio({prizes,loadList,find,go,draw:icon=>{tool=icon;go('paint')}})
+  const earned=collection.earned
   const tiles=pages.map((page,i)=>`<button data-go="${page}"><span class="vignette art${i}" aria-hidden="true">${i===3?'⭐':i===7?'🗝️': ''}</span><strong>${names[i]}</strong></button>`).join('')
   root.innerHTML=`<div id="pathsHome"><small>✦ FOX & DINO’S TRAIL MAP ✦</small><h2>Pick an adventure</h2>
-    <div class="tools newTrails"><button data-go="treehouse">🏡 My treehouse</button><button data-go="map">🧭 World map</button><button data-go="author">✍️ Make a book</button><button data-go="duel">🏁 Dad vs. Charlotte</button></div><div class="destinations">${tiles}</div></div>
+    <div class="tools newTrails"><button data-go="collection">⭐ My collection</button><button data-go="treehouse">🏡 My treehouse</button><button data-go="map">🧭 World map</button><button data-go="author">✍️ Make a book</button><button data-go="duel">🏁 Dad vs. Charlotte</button></div><div class="destinations">${tiles}</div></div>
     <div id="playground" hidden>
       <div class="route"><button data-go="home">← Adventures</button><button data-go="treehouse">🏡 Treehouse</button><button data-go="map">Map</button><button data-go="stickers" id="tally"></button></div>
       <h2 tabindex="-1" id="place"></h2><div id="activity"></div>
     </div><output id="earned" aria-live="polite"></output>`
   const area=find('#activity')
-  const tally=()=>find('#tally').textContent='⭐ Stickers · '+earned.size
+  const tally=()=>find('#tally').textContent='⭐ Stickers · '+collection.total()
   let timer
   function award(n){
-    if(earned.has(n))return
-    earned.add(n)
-    storage.set('patches',JSON.stringify([...earned]))
+    const message=collection.add(n)
     tally()
     const toast=find('#earned')
-    toast.textContent=prizes[n][0]+' '+prizes[n][1]+' sticker!';toast.hidden=false
+    toast.textContent=message;toast.hidden=false
     clearTimeout(timer);timer=setTimeout(()=>toast.hidden=true,3000)
   }
   const pathButton=(label,fn,parent=area)=>{
@@ -60,13 +59,15 @@
   }
   const forest=forestExtras({area,find,award,button:pathButton,loadList})
   const trip=journeys({area,find,go,button:pathButton,award,earned})
-  const home=woodlandHome({area,go,find,button:pathButton,earned,prizes})
   const extras=skyAdventures({area,go,award,find,button:pathButton})
+  const home=woodlandHome({area,go,find,button:pathButton,earned,prizes,dragon:extras.creature})
   find('.destinations .art5').innerHTML=extras.creature
   find('.destinations .art6').innerHTML=extras.portrait()
   function go(page,scroll=true){
-    extras.leave();forest.leave()
-    const i=pages.indexOf(page)
+    extras.leave();forest.leave();home.leave()
+    if(page==='bookshelf'){home.shelf();return}
+    const special=['collection','scrapbook'].includes(page)
+    const i=pages.indexOf(special?'stickers':page)
     find('#pathsHome').hidden=i>=0
     find('#playground').hidden=i<0
     find('#earned').hidden=true
@@ -74,7 +75,8 @@
     tally()
     if(i>=0){
       find('#place').textContent=names[i]
-      ;[island,library,paint,album,door,extras.flight,extras.creator,extras.hunt,forest.wishing,forest.band,trip.drawings,trip.lagoon,trip.christmas,trip.seasons,home.room,home.map,home.author,()=>extras.flight('duel'),()=>extras.flight('endless')][i]()
+      if(special)collection.show(page)
+      else [island,library,paint,album,door,extras.flight,extras.creator,extras.hunt,forest.wishing,forest.band,trip.drawings,trip.lagoon,trip.christmas,trip.seasons,home.room,home.map,home.author,()=>extras.flight('duel'),()=>extras.flight('endless')][i]()
       find('#place').focus({preventScroll:true})
     }
     if(scroll)root.scrollIntoView({block:'start'})
@@ -106,15 +108,18 @@
       b.style.left=x+'%';b.style.top=y+'%'
     }
     spot(34,72,state.hatched?'🦕':'🥚','Check the spotted egg',b=>{
+      if(state.hatched)return
       state.hatched=true;b.textContent='🦕';award(0)
       refresh('Crack! Meet Sprout. Her little brother is stuck across the water. Find the two buried bones!')
     })
     ;[[18,42],[68,76]].forEach(([x,y],i)=>spot(x,y,state.dug.has(i)?'🦴':'⛏️','Dig at '+(i?'the beach':'the falls'),b=>{
+      if(state.dug.has(i))return
       b.textContent='🦴';state.dug.add(i)
       if(state.dug.size===2)award(1)
       refresh(state.dug.size===2?'A pair of fossil arrows point to the little dinosaur!':'One fossil points to another dig site. Look for the other pickaxe.')
     }))
     spot(83,39,state.rescued?'💕':'🦖','Rescue the baby dinosaur',b=>{
+      if(state.rescued)return
       if(!state.hatched)return refresh('He’s calling for his sister. Try warming the spotted egg first!')
       if(state.dug.size<2)return refresh('Dig at both pickaxes to find a safe place to cross.')
       refresh('Little Roar is afraid of the water. How will you help him across?')
@@ -153,20 +158,20 @@
       b.innerHTML=`<span class="vignette art${art}"></span><strong>${name}</strong>`
     })
   }
-  function readBook(i,path=[0]){
+  function readBook(i,path=[0],run={}){
     const [title,art,chapters]=books[i]
     const [text,a,b,c,d]=chapters[path.at(-1)]
     find('#place').textContent=title
     area.innerHTML=`<article class="leaf"><div class="vignette art${art}"></div><p></p><div class="tools"></div></article>`
     find('.leaf p').textContent=text
     if(a){
-      pathButton(a,()=>readBook(i,[...path,b]),find('.tools'))
-      pathButton(c,()=>readBook(i,[...path,d]),find('.tools'))
+      pathButton(a,()=>readBook(i,[...path,b],run),find('.tools'))
+      pathButton(c,()=>readBook(i,[...path,d],run),find('.tools'))
     }else{
-      award(i+3)
+      if(!run.done){award(i+3);run.done=true}
       pathButton('The End · Start again',()=>readBook(i),find('.tools'))
     }
-    if(path.length>1)pathButton('← Back a page',()=>readBook(i,path.slice(0,-1)))
+    if(path.length>1)pathButton('← Back a page',()=>readBook(i,path.slice(0,-1),run))
     pathButton('Bookshelf',()=>go('library'))
     find('#place').focus({preventScroll:true})
     root.scrollIntoView({block:'start'})
@@ -175,7 +180,7 @@
   sketch.width=960;sketch.height=640
   const ink=sketch.getContext('2d')
   const undo=[]
-  let page='Blank',tool='Rainbow',size=16,hue=0,stroke=null
+  let painted=false,page='Blank',tool='Rainbow',size=16,hue=0,stroke=null
   const outlines={
     Fox:'M215 275L186 69 381 171Q482 137 579 171L774 69 743 275Q852 452 480 583Q108 452 215 275ZM215 275L381 171M579 171L743 275M186 380Q330 328 480 443Q630 328 774 380M450 437Q480 422 510 437L480 470ZM480 470Q454 510 417 475M480 470Q506 510 543 475M324 311Q345 270 366 311M594 311Q615 270 636 311',
     Dino:'M152 478Q255 464 309 345Q350 257 472 279L493 198Q460 82 584 71Q717 68 712 161Q852 188 743 259Q696 282 627 265L602 351Q676 420 641 544H558L538 467Q453 489 396 463L378 544H295L296 481Q203 524 152 478ZM298 368L241 313 329 323 315 235 404 286 431 210 476 269M680 213Q702 239 738 221M604 150a17 17 0 1 0 34 0a17 17 0 1 0-34 0M374 359a29 29 0 1 0 58 0a29 29 0 1 0-58 0M471 328a17 17 0 1 0 34 0a17 17 0 1 0-34 0',
@@ -214,7 +219,7 @@
     sketch.setAttribute('aria-label','Drawing paper')
     const select=find('#paperType')
     select.value=page
-    select.onchange=()=>{remember();page=select.value;blank()}
+    select.onchange=()=>{remember();page=select.value;painted=false;blank()}
     const width=find('#brushSize')
     width.value=size;width.oninput=()=>size=+width.value
     const bar=find('#paperTools')
@@ -223,7 +228,7 @@
       const [prev,pixels]=undo.pop()
       page=select.value=prev;ink.putImageData(pixels,0,0)
     },bar)
-    pathButton('Clear',()=>{remember();blank()},bar)
+    pathButton('Clear',()=>{remember();painted=false;blank()},bar)
     pathButton('Save PNG',()=>{
       const link=document.createElement('a')
       link.download='Woodland-drawing.png';link.href=sketch.toDataURL('image/png');link.click()
@@ -242,7 +247,7 @@
     }
     sketch.onpointerdown=e=>{
       if(!e.isPrimary||e.button!==0)return
-      remember();award(5)
+      remember();if(!painted&&tool!=='Eraser'){painted=true;award(5)}
       const [x,y]=point(e)
       if(!tool.startsWith('#')&&!['Eraser','Rainbow'].includes(tool)){
         ink.font=(46+size)+'px system-ui';ink.textAlign='center';ink.textBaseline='middle';ink.fillStyle='#372b41'
@@ -256,17 +261,7 @@
       if(stroke?.id===e.pointerId){stroke=null;outline()}
     }
   }
-  function album(){
-    area.innerHTML='<p>Tap a sticker to draw with it. Tap a question mark for a clue.</p><div class="album"></div><p class="tip" role="status"></p><p>Stickers stay in this browser when local storage is available.</p>'
-    prizes.forEach(([icon,title,hint],i)=>{
-      const found=earned.has(i)
-      const b=pathButton('',()=>{
-        if(found){tool=icon;go('paint')}
-        else find('.tip').textContent=hint
-      },find('.album'))
-      b.innerHTML='<span>'+(found?icon:'?')+'</span>'+title
-    })
-  }
+  function album(){collection.show('stickers')}
   function door(){
     area.innerHTML='<p>Fox left a clue. “Look for the golden light above the handle.”</p><div class="vignette art4 portalDoor"><button aria-label="Knock on the golden window">✦</button></div>'
     find('.portalDoor button').onclick=()=>{
@@ -280,7 +275,7 @@
       gifts.forEach(([label,note,link,fn],i)=>{
         const b=pathButton('✦',()=>{
           b.textContent=prizes[i+6][0]
-          award(i+6)
+          if(!b.opened){award(i+6);b.opened=true}
           find('.tip').textContent=note
           const actions=find('.giftActions');actions.replaceChildren();pathButton(link,fn,actions)
         },find('.gifts'))
@@ -290,7 +285,8 @@
   }
   function follow(){
     const target=location.hash.slice(1)
-    if(pages.includes(target))go(target)
+    if(target==='bookshelf')home.shelf()
+    else if(pages.includes(target)||['collection','scrapbook'].includes(target))go(target)
     else if(target==='adventures')go('home',false)
   }
   go('home',false)

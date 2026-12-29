@@ -1,0 +1,38 @@
+.collector{padding-top:6px;text-align:center;overflow-wrap:anywhere}
+#activity .collector .tools button{padding:9px 12px;font-size:.92rem}
+#activity .collector button[aria-pressed=true]{outline:3px solid #ffe38e;outline-offset:3px;background:#21475b;color:#fff9df;box-shadow:none}
+.woodBanner{display:grid;justify-items:center;gap:10px;padding:22px 10px;border-radius:24px;background:linear-gradient(#14383244,#112138ef),url(images/world.png) center 42%/cover;border:2px solid #fdd98f}
+.woodBanner strong{font:bold clamp(20px,4vw,28px) Georgia;color:#fff8e2;text-shadow:0 2px 4px #00161b}
+.patchStats,.setGrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:18px auto}
+.patchStats div{background:#fff1d4;color:#553228;border-radius:14px;padding:12px 2px;font-size:clamp(12px,2vw,16px)}
+.patchStats strong{display:block;font:bold clamp(20px,4vw,32px) Georgia}
+.setGrid{grid-template-columns:repeat(6,minmax(0,1fr));row-gap:20px}
+#activity .setCard{grid-column:span 2;display:grid;gap:6px;align-content:start;padding:6px 6px 14px;background:#fff3db;font:600 .85rem system-ui}
+#activity .setCard:nth-child(4){grid-column:2/span 2}
+.setCard strong{font:bold 1.18rem Georgia}
+#activity .setCard .art13{background:url(images/expeditions.png) bottom right/202% 202%}
+.patchHint{border:1px dashed #ffd27e;background:#102e30;border-radius:16px;padding:14px;margin:18px 0;color:#ffe6af;scroll-margin:110px}
+#activity .collector .medal{display:grid;place-items:center;position:relative;aspect-ratio:1;width:1.65em;border-radius:49% 44% 50% 46%;border:.065em solid white;box-sizing:border-box;box-shadow:0 .06em .1em #33112c55,inset 0 0 0 .035em #603e2544;font:normal clamp(30px,6vw,58px)/1 system-ui;margin:0 auto 8px;color:#715134}
+.foil-1{background:#e1d8c4}
+.foil0{background:#fffcf4}
+.foil1{background:radial-gradient(#fff 1px,transparent 2px) 0 0/9px 10px,linear-gradient(150deg,#9c7bea,#ffe2fa,#899beb)}
+.foil2{background:conic-gradient(#ff97ac,#ffdb67,#7deabb,#72dfff,#b399ff,#ff97ac)}
+.foil3{background:linear-gradient(135deg,#8a4d00,#ffdb59 26%,#fffcdc 40%,#e59412 55%,#fff397 80%,#ae6100)}
+:is(.foil1,.foil2,.foil3):after{content:'✦';position:absolute;top:-.18em;right:-.06em;color:white;text-shadow:0 1px 3px #773582;font-size:.58em}
+#activity .collector small{display:block;color:#764124;font:700 .82rem/1.5 system-ui;letter-spacing:0}
+.patchPage{position:relative;aspect-ratio:5/4;container-type:inline-size;border:5px double #c18c54;border-radius:20px;box-shadow:inset 0 0 28px #46271633;background:radial-gradient(#ffffff82 1px,transparent 2px) 0 0/18px 18px,linear-gradient(150deg,var(--a),var(--b));isolation:isolate}
+.sheet0{--a:#fff8d9;--b:#a2dba6}.sheet1{--a:#23245e;--b:#79569f}.sheet2{--a:#aad6ff;--b:#fff}.sheet3{--a:#fff2ce;--b:#ffab96}.sheet4{--a:#9ff9df;--b:#379ab2}.sheet5{--a:#fce9fa;--b:#bda4fe}
+#activity .patchPage button.cutout{position:absolute;aspect-ratio:1;translate:-50% -50%;border-radius:50%;touch-action:none;cursor:grab;min-height:0;padding:0;background:none;border:0;box-shadow:none;container-type:inline-size}
+#activity .patchPage .cutout[aria-pressed=true]{outline:3px dashed #793969;z-index:1}
+#activity .patchPage .cutout .medal{width:100%;margin:0;font-size:60cqw;pointer-events:none;user-select:none}
+.patchTray{display:flex;gap:10px;overflow:auto;padding:10px 6px 16px;background:#102c29;border-radius:16px}
+#activity .patchTray button{background:#fff3d9;padding:9px}
+#activity .patchTray .medal{font-size:32px}
+.collectionNote{font-size:.9rem;color:#f8e4bf}
+@media(max-width:560px){
+ .patchStats,.setGrid,#activity .collector .album{gap:12px 7px}
+ #activity .setCard,#activity .setCard:nth-child(4){grid-column:span 3}
+ #activity .collector .album button{font-size:.88rem}
+ #activity .collector .tools button{font-size:.83rem;padding:7px}
+ #activity .collector .album small{font-size:.72rem}
+}

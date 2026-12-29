@@ -39,15 +39,15 @@ function journeys({area,find,go,button,award,earned}){
     })
     button('Fly with the red creature →',()=>go('flight'))
   }
-  function chapter(i,branch=0,finish=false){
+  function chapter(i,branch=0,finish=false,seen=new Set()){
     const [src,title,intro,...routes]=artwork[i]
     const route=routes[branch-1]
     area.innerHTML=`<article class="leaf"><img class="paperHero" src="artwork/${src}.jpg" alt="${title}"><p></p><div class="tools trailChoices"></div></article>`
     find('.leaf p').textContent=route?route[finish?3:1]:intro
-    if(!route)routes.forEach((r,j)=>option(r[0],()=>chapter(i,j+1)))
-    else if(!finish)option(route[2],()=>chapter(i,branch,true))
-    else{award(14+i);option('Try the other path',()=>chapter(i,3-branch))}
-    if(branch)option('← Back',()=>chapter(i,finish?branch:0))
+    if(!route)routes.forEach((r,j)=>option(r[0],()=>chapter(i,j+1,false,seen)))
+    else if(!finish)option(route[2],()=>chapter(i,branch,true,seen))
+    else{if(!seen.has(branch)){award(14+i);seen.add(branch)};option('Try the other path',()=>chapter(i,3-branch,false,seen))}
+    if(branch)option('← Back',()=>chapter(i,finish?branch:0,false,seen))
     button('All drawings',drawings)
   }
   function lagoon(){

@@ -1,8 +1,9 @@
-function woodlandHome({area,go,find,button,earned,prizes}){
+function woodlandHome({area,go,find,button,earned,prizes,dragon}){
+  let leave=()=>{},showShelf=false
   const roomLinks=[
-    [8,32,'Bookshelf','library'],[25,36,'Telescope','flight'],[52,17,'Art gallery','gallery'],
+    [8,32,'My bookshelf','shelf'],[25,36,'Telescope','flight'],[52,17,'Art gallery','gallery'],
     [72,21,'Globe','map'],[79,46,'Piano','forest-music'],[93,51,'Easel','paint'],
-    [8,75,'Mailbox','mail'],[26,79,'Toy box','home'],[79,82,'Treasure','stickers']]
+    [8,75,'Mailbox','mail'],[26,79,'Toy box','home'],[79,82,'My collection','collection']]
   const regions=[
     [17,14,'Cloud Kingdom','flight'],[50,15,'Snow Village','snowpost'],[82,15,'Dino Island','island'],
     [13,41,'Wishing Tree','wishes'],[49,39,'Treehouse','treehouse'],[85,42,'Artist’s Cottage','paint'],
@@ -19,6 +20,7 @@ function woodlandHome({area,go,find,button,earned,prizes}){
   function visit(dest){
     if(dest==='gallery')location.href='gallery.html'
     else if(dest==='mail')mail()
+    else if(dest==='shelf'){showShelf=true;go('author')}
     else go(dest)
   }
   function place(isRoom){
@@ -49,6 +51,7 @@ function woodlandHome({area,go,find,button,earned,prizes}){
     const edit=button('Decorate',()=>{editing=!editing;render()},tools)
     button('World map',()=>go('map'),tools)
     button('Make a book',()=>go('author'),tools)
+    leave=hearth(view,help,tools,dragon,button)
     function save(){
       const data=JSON.stringify({picture,lights,objects})
       storage.set('treeDecor',data)
@@ -94,7 +97,7 @@ function woodlandHome({area,go,find,button,earned,prizes}){
   const scenes=['Treehouse','Island','Moon garden','Snow village','Rainbow sky']
   const cast=['🦊 Fox','🦕 Dino','🐰 Bunny','🐉 Dragon','🦄 Unicorn','🦉 Owl','👾 Monster','🐶 Puppy']
   const fresh=()=>({scene:0,hero:0,friend:1,text:'',marks:[]})
-  const draft=recall('storyDraft')
+  function loadBook(draft){
   const book={title:typeof draft?.title==='string'?draft.title:'My Woodland Adventure',pages:[fresh()]}
   if(Array.isArray(draft?.pages)&&draft.pages.length){
     book.pages=draft.pages.slice(0,12).map(p=>({
@@ -105,7 +108,64 @@ function woodlandHome({area,go,find,button,earned,prizes}){
       marks:Array.isArray(p?.marks)?p.marks.filter(m=>Array.isArray(m)&&m.length<=400&&m.every(n=>Number.isFinite(n))).slice(0,150):[]
     }))
   }
-  let current=0
+  return book
+  }
+  const key=i=>i?'storybook.'+i:'storyDraft'
+  const books=[loadBook(recall(key(0)))],versions=[storage.get(key(0))]
+  function discover(){
+    while(storage.get(key(books.length))){
+      const id=key(books.length)
+      versions.push(storage.get(id))
+      books.push(loadBook(recall(id)))
+    }
+  }
+  discover()
+  let active=0,book=books[0],current=0
+  const unsaved=new Set()
+  function shelf(){
+    discover()
+    find('#place').textContent='Charlotte’s Bookshelf'
+    area.innerHTML='<div class="tools shelfActions"></div><p class="shelfNote"></p><div class="myBooks"></div>'
+    const actions=find('.shelfActions'),grid=find('.myBooks')
+    find('.shelfNote').textContent=unsaved.size?'Some changes are only here for this visit. Download your books to keep them.':'Books stay in this browser. Download a copy to keep it.'
+    function openBook(i,reading){
+      active=i;book=books[i];current=0;author(reading)
+      find('#place').focus({preventScroll:true})
+    }
+    button('+ New story',()=>{
+      discover()
+      const next=loadBook(null)
+      next.title='My new story '+(books.length+1)
+      books.push(next);versions.push(storage.get(key(books.length-1)))
+      openBook(books.length-1,false);persist()
+    },actions)
+    button('Story library',()=>go('library'),actions)
+    button('Treehouse',()=>go('treehouse'),actions)
+    books.forEach((b,i)=>{
+      const card=document.createElement('article'),name=document.createElement('strong')
+      name.textContent=b.title||'Untitled adventure'
+      const cover=button('',()=>openBook(i,true),card)
+      cover.append(illustration(b.pages[0]),name)
+      const controls=document.createElement('div')
+      controls.className='tools'
+      button('Read',()=>openBook(i,true),controls)
+      button('Edit',()=>openBook(i,false),controls)
+      card.append(controls);grid.append(card)
+    })
+  }
+  function persist(){
+    const raw=JSON.stringify(book),id=key(active)
+    if(storage.get(id)!==versions[active]){
+      unsaved.add(active)
+      find('.saveState').textContent='This book changed in another tab. Download your version before refreshing.'
+      return
+    }
+    storage.set(id,raw)
+    const ok=storage.get(id)===raw
+    if(ok)versions[active]=raw
+    if(ok)unsaved.delete(active);else unsaved.add(active)
+    find('.saveState').textContent=ok?'Saved on your bookshelf in this browser.':'Only saved for this visit. Download a copy to keep it.'
+  }
   function illustration(p){
     const colors=[['#e4a566','#ffdca1','#98563d'],['#86dbff','#fffab3','#4aadab'],['#262655','#b681ca','#244b5b'],['#52709a','#fed9c9','#fff8ee'],['#9edbfc','#ffdded','#af9ce4']][p.scene]
     const pattern=['🌳 🏡 🌲','🌴 🌋 🌴','✨ 🌙 ✨','🎄 🏠 ⛄','☁️ 🌈 ☁️'][p.scene]
@@ -140,14 +200,14 @@ function woodlandHome({area,go,find,button,earned,prizes}){
     setTimeout(()=>URL.revokeObjectURL(url),30000)
   }
   function author(read=false){
+    if(showShelf){showShelf=false;shelf();return}
+    find('#place').textContent=read?'Story time':'Make a Storybook'
     const p=book.pages[current]
     area.innerHTML='<div class="bookDesk"><div class="pageTitle"></div><div class="tools bookSelect"></div><div class="bookArt"></div><div class="bookWords"></div><div class="tools pageTools"></div></div><p class="saveState" role="status"></p><div class="tools bookTools"></div>'
     const nav=find('.pageTools'),tools=find('.bookTools'),state=find('.saveState')
-    state.textContent='One draft per browser. Download a copy to keep it.'
-    function save(){
-      const raw=JSON.stringify(book);storage.set('storyDraft',raw)
-      state.textContent=storage.get('storyDraft')===raw?'Draft saved in this browser.':'Only saved for this visit. Download a copy to keep it.'
-    }
+    state.textContent=unsaved.has(active)?'Only here for this visit. Download a copy to keep it.':'Books stay in this browser. Download a copy to keep it.'
+    const save=persist
+    button('📚 My bookshelf',()=>visit('shelf'),find('.bookDesk'))
     function showArt(){
       const svg=illustration(p)
       find('.bookArt').replaceChildren(svg)
@@ -186,12 +246,12 @@ function woodlandHome({area,go,find,button,earned,prizes}){
         if(confirm('Remove this page from your draft?')){book.pages.splice(current,1);current=Math.min(current,book.pages.length-1);author();saveDraft()}
       },tools)
     }
-    function saveDraft(){storage.set('storyDraft',JSON.stringify(book))}
+    function saveDraft(){persist()}
     button('←',()=>{current--;author(read)},nav).disabled=current===0
     nav.append('Page '+(current+1)+' of '+book.pages.length)
     button('→',()=>{current++;author(read)},nav).disabled=current===book.pages.length-1
     button(read?'Edit':'Read my book',()=>{if(!read)current=0;author(!read)},tools)
     button('Download book',exportBook,tools)
   }
-  return {room:()=>place(true),map:()=>place(false),author}
+  return {room:()=>place(true),map:()=>place(false),author,shelf:()=>visit('shelf'),leave:()=>{leave();leave=()=>{}}}
 }

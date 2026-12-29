@@ -64,7 +64,7 @@ function forestExtras({area,find,button,award,loadList}){
       spots[selected].textContent=shapes[value?.symbol]||'✦'
       tip.textContent=storage.get('wishTree')===raw?(value?'Your wish is glowing!':'Light cleared.'):'Browser storage unavailable. Kept for this visit.'
     }
-    button('Hang wish',()=>{save({text:text.value.trim(),symbol,picture:pad.toDataURL()});award(12)},bar)
+    button('Hang wish',()=>{const next={text:text.value.trim(),symbol,picture:pad.toDataURL()};if(JSON.stringify(wishes[selected])!==JSON.stringify(next))award(12);save(next)},bar)
     button('Clear drawing',()=>{clear();dirty=true},bar)
     button('Remove wish',()=>{if(confirm('Remove this wish and drawing?')){save(null);open(selected)}},bar)
     open(0)
